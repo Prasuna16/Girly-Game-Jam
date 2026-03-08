@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://civionngj7oyb"]
+
+[sub_resource type="GDScript" id="GDScript_u8vuu"]
+script/source = "extends CharacterBody2D
+
+
+const SPEED = 100.0
+
+var beads = 0
+
+func _physics_process(delta: float) -> void:
+	var direction := Input.get_vector(\"left\", \"right\", \"up\", \"down\")
+	velocity = direction * SPEED
+
+	move_and_slide()
+
+func collect_beads():
+	beads += 1
+	print(\"Beads:\", beads)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u8vuu"]
+size = Vector2(8, 8)
+
+[node name="Doll" type="CharacterBody2D" unique_id=2021980770]
+script = SubResource("GDScript_u8vuu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1378343419]
+shape = SubResource("RectangleShape2D_u8vuu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=277501612]
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+color = Color(1, 0.70980394, 0.99215686, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=524516457]
+zoom = Vector2(6, 6)

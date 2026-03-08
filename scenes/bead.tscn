@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b6oi0yq7or55v"]
+
+[ext_resource type="Texture2D" uid="uid://defuiymvqmr6" path="res://sprites/bead.png" id="1_8rpe2"]
+
+[sub_resource type="GDScript" id="GDScript_dpt5s"]
+script/source = "extends Area2D
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.name == \"Doll\":
+		body.collect_beads()
+		queue_free()
+		
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dpt5s"]
+radius = 2.0
+
+[sub_resource type="Environment" id="Environment_8rpe2"]
+background_mode = 3
+glow_enabled = true
+
+[node name="Bead" type="Area2D" unique_id=608549375]
+script = SubResource("GDScript_dpt5s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1670559694]
+self_modulate = Color(4.76654, 1.1927984, 3.7954454, 1)
+position = Vector2(-10, -11)
+scale = Vector2(0.4, 0.40000004)
+texture = ExtResource("1_8rpe2")
+region_rect = Rect2(15.945582, -0.013345242, 8.11317, 8.042004)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1267365935]
+position = Vector2(-10, -11)
+shape = SubResource("CircleShape2D_dpt5s")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=491076156]
+environment = SubResource("Environment_8rpe2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

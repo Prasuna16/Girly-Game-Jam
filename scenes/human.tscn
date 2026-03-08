@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://wx1jevj8dj5r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m7jsh"]
+size = Vector2(399.75, 400.25)
+
+[node name="Human" type="CharacterBody2D" unique_id=1186365015]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=449044088]
+offset_left = -200.0
+offset_top = -199.0
+offset_right = 200.0
+offset_bottom = 201.0
+color = Color(1, 1, 0.37254903, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=820139432]
+position = Vector2(0.125, 0.875)
+shape = SubResource("RectangleShape2D_m7jsh")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=741067014]
+zoom = Vector2(0.5, 0.5)
