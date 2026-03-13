@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dfsgyx6la7el6"]
+
+[ext_resource type="Script" uid="uid://c0r1d8ceqqdhj" path="res://scripts/object_area2d.gd" id="1_3d2dl"]
+[ext_resource type="Texture2D" uid="uid://kvq80qefwc13" path="res://craftpix-net-654184-main-characters-home-free-top-down-pixel-art-asset/PNG/Interior.png" id="1_fb66c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3d2dl"]
+size = Vector2(22, 42)
+
+[node name="book_shelf" type="CharacterBody2D" unique_id=933309466]
+collision_layer = 4
+collision_mask = 6
+script = ExtResource("1_3d2dl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=908008219]
+texture = ExtResource("1_fb66c")
+region_enabled = true
+region_rect = Rect2(164, 81, 24, 44)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=848232073]
+shape = SubResource("RectangleShape2D_3d2dl")

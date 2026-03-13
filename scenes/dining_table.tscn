@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bqn1hus5yi6ta"]
+
+[ext_resource type="Texture2D" uid="uid://cynchwolpjbvc" path="res://sprites/Interior.png" id="1_h5kun"]
+[ext_resource type="Script" uid="uid://c0r1d8ceqqdhj" path="res://scripts/object_area2d.gd" id="1_hk0wm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hk0wm"]
+size = Vector2(46, 37)
+
+[node name="dining_table" type="CharacterBody2D" unique_id=815389367]
+collision_layer = 2
+collision_mask = 6
+script = ExtResource("1_hk0wm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=805783459]
+position = Vector2(1, 0)
+texture = ExtResource("1_h5kun")
+region_enabled = true
+region_rect = Rect2(149, 146, 51, 55)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1497569114]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_hk0wm")

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cyv5ieh3shg6"]
+
+[ext_resource type="Script" uid="uid://c0r1d8ceqqdhj" path="res://scripts/object_area2d.gd" id="1_6chve"]
+[ext_resource type="Texture2D" uid="uid://cynchwolpjbvc" path="res://sprites/Interior.png" id="1_pmocv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6chve"]
+size = Vector2(170, 209)
+
+[node name="Rack" type="CharacterBody2D" unique_id=1900367154]
+collision_layer = 4
+collision_mask = 6
+script = ExtResource("1_6chve")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1872238200]
+position = Vector2(0, -1)
+scale = Vector2(3.9772727, 4.269231)
+texture = ExtResource("1_pmocv")
+region_enabled = true
+region_rect = Rect2(82, 101, 44, 51)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1830981618]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_6chve")

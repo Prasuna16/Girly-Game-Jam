@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://c6shtp7ietpql"]
+
+[ext_resource type="Script" uid="uid://yyqjex6ufxgv" path="res://scripts/start_button.gd" id="1_fgkus"]
+
+[node name="TitleScreen" type="Control" unique_id=1916577886]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=699480122]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9647059, 0.90588236, 0.84705883, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1095594849]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -236.0
+offset_top = -249.0
+offset_right = 240.0
+offset_bottom = -181.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.3529412, 0.24313726, 0.16862746, 1)
+theme_override_font_sizes/font_size = 48
+text = "The Scattered Beads"
+
+[node name="Story" type="Label" parent="." unique_id=2012596839]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -145.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.41960785, 0.35686275, 0.29411766, 1)
+theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 20
+text = "Oh no! My beaded necklace broke and the beads scattered
+all over the dollhouse. They're too tiny to pick up from outside...
+so I must shrink down and search inside the house.
+
+Help me find all the beads and rebuild the neckalce!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Instructions" type="Label" parent="." unique_id=1014073058]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = 60.0
+offset_right = 249.5
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
+theme_override_font_sizes/font_size = 16
+text = "Move Doll: WASD / Arrow Keys
+Switch View: X
+Drag furniture as Human
+Collect all the beads!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="Button" parent="." unique_id=1308524174]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -69.0
+offset_top = -112.0
+offset_right = 69.0
+offset_bottom = -63.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Start Game"
+script = ExtResource("1_fgkus")
+
+[connection signal="pressed" from="StartButton" to="StartButton" method="_on_pressed"]

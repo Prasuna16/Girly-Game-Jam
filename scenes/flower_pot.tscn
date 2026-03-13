@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://om3p4qyn1nkm"]
+
+[ext_resource type="Texture2D" uid="uid://cynchwolpjbvc" path="res://sprites/Interior.png" id="1_pmjop"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ovrqj"]
+radius = 3.0
+
+[node name="flower_pot" type="CharacterBody2D" unique_id=1733431080]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1768605077]
+position = Vector2(-2.3841858e-07, 0)
+scale = Vector2(0.625, 0.61764705)
+texture = ExtResource("1_pmjop")
+region_enabled = true
+region_rect = Rect2(87, 377, 16, 17)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=577684060]
+shape = SubResource("CircleShape2D_ovrqj")

@@ -10,7 +10,7 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			if event.pressed and get_global_mouse_position().distance_to(global_position) < 20:
+			if event.pressed and get_global_mouse_position().distance_to(global_position) < 30:
 				dragging = true
 			elif not event.pressed:
 				dragging = false

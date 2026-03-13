@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://b0uh76u3qbera"]
 
-[ext_resource type="Script" uid="uid://cve6q16o31pch" path="res://scripts/sofa.gd" id="1_l67h3"]
+[ext_resource type="Script" uid="uid://c0r1d8ceqqdhj" path="res://scripts/object_area2d.gd" id="1_l67h3"]
 [ext_resource type="Texture2D" uid="uid://c57h3lyj6usyr" path="res://sprites/Girly Game Jam.png" id="1_q8oaq"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_l67h3"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c3ceh"]
 size = Vector2(16, 26)
 
-[node name="Sofa" type="StaticBody2D" unique_id=1506938753]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1265420993]
+collision_layer = 4
+collision_mask = 6
 script = ExtResource("1_l67h3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=375561050]
@@ -14,6 +16,6 @@ texture = ExtResource("1_q8oaq")
 region_enabled = true
 region_rect = Rect2(31.978966, 32, 16.021034, 32)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1386642199]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=537394233]
 position = Vector2(0, 3)
-shape = SubResource("RectangleShape2D_l67h3")
+shape = SubResource("RectangleShape2D_c3ceh")

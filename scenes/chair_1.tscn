@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cddejycycln44"]
+
+[ext_resource type="Script" uid="uid://c0r1d8ceqqdhj" path="res://scripts/object_area2d.gd" id="1_13wgv"]
+[ext_resource type="Texture2D" uid="uid://cynchwolpjbvc" path="res://sprites/Interior.png" id="1_ncdyv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_41inr"]
+size = Vector2(11, 11)
+
+[node name="chair-1" type="CharacterBody2D" unique_id=1689486856 groups=["chairs"]]
+collision_layer = 4
+collision_mask = 6
+script = ExtResource("1_13wgv")
+
+[node name="TopPosition" type="Marker2D" parent="." unique_id=659086180]
+position = Vector2(0, 3)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1091789173]
+texture = ExtResource("1_ncdyv")
+region_enabled = true
+region_rect = Rect2(130, 194, 12, 21)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=100136989]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_41inr")

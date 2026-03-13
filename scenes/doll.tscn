@@ -1,39 +1,61 @@
 [gd_scene format=3 uid="uid://civionngj7oyb"]
 
+[ext_resource type="Texture2D" uid="uid://c4k34lm61kv46" path="res://sprites/doll.png" id="1_d6m6c"]
+
 [sub_resource type="GDScript" id="GDScript_u8vuu"]
 script/source = "extends CharacterBody2D
 
-
-const SPEED = 100.0
+@onready var bead_counter = %BeadCounter
+@onready var win_layer: Control = %WinLayer
+const SPEED = 70.0
 
 var beads = 0
+var can_climb = false
+var climb_target = Vector2.ZERO
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector(\"left\", \"right\", \"up\", \"down\")
 	velocity = direction * SPEED
+	
+	#if Input.is_action_just_pressed(\"jump\"):
+		#try_climb()
 
 	move_and_slide()
 
 func collect_beads():
-	beads += 1
-	print(\"Beads:\", beads)
+	GameState.bead_count += 1
+	bead_counter.text = \"Beads: %d / %d\" % [GameState.bead_count, GameState.total_beads]
+	if GameState.bead_count >= GameState.total_beads:
+		show_win()
+
+func show_win():
+	win_layer.visible = true
+
+func try_climb():
+	var chairs = get_tree().get_nodes_in_group(\"chairs\")
+	for chair in chairs:
+		if global_position.distance_to(chair.global_position) < 40:
+			var top = chair.get_node(\"TopPosition\")
+			global_position = top.global_position
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u8vuu"]
-size = Vector2(8, 8)
+size = Vector2(6, 10.5)
 
 [node name="Doll" type="CharacterBody2D" unique_id=2021980770]
 script = SubResource("GDScript_u8vuu")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=623342461]
+position = Vector2(1.4901161e-08, 2.3841858e-07)
+scale = Vector2(0.33928573, 0.37500003)
+texture = ExtResource("1_d6m6c")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1378343419]
 shape = SubResource("RectangleShape2D_u8vuu")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=277501612]
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
-color = Color(1, 0.70980394, 0.99215686, 1)
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=524516457]
 zoom = Vector2(6, 6)
+limit_left = -241
+limit_top = -161
+limit_right = 113
+limit_bottom = 98

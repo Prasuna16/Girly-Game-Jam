@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://degb302xemgyw"]
+
+[ext_resource type="Texture2D" uid="uid://kvq80qefwc13" path="res://craftpix-net-654184-main-characters-home-free-top-down-pixel-art-asset/PNG/Interior.png" id="1_6ywpt"]
+
+[node name="red_mat" type="Sprite2D" unique_id=2028284810]
+position = Vector2(-9.536743e-07, -9.536743e-07)
+rotation = 1.5707964
+scale = Vector2(0.44230768, 0.48387095)
+texture = ExtResource("1_6ywpt")
+region_enabled = true
+region_rect = Rect2(126, 297, 52, 62)
