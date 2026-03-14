@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 GameState="*uid://dvu0bfungcmle"
 
+[display]
+
+window/stretch/mode="canvas_items"
+
 [input]
 
 left={

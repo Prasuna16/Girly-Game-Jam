@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://w7n5cvo1fo18"]
 
+[ext_resource type="Script" uid="uid://c0r1d8ceqqdhj" path="res://scripts/object_area2d.gd" id="1_33gj2"]
 [ext_resource type="Texture2D" uid="uid://kvq80qefwc13" path="res://craftpix-net-654184-main-characters-home-free-top-down-pixel-art-asset/PNG/Interior.png" id="1_g3kvg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_33gj2"]
@@ -8,6 +9,7 @@ size = Vector2(42, 48)
 [node name="vegetable_rack" type="CharacterBody2D" unique_id=749950875]
 collision_layer = 4
 collision_mask = 6
+script = ExtResource("1_33gj2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=856070720]
 texture = ExtResource("1_g3kvg")
