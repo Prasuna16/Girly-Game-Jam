@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://c6shtp7ietpql"]
 
 [ext_resource type="Script" uid="uid://yyqjex6ufxgv" path="res://scripts/start_button.gd" id="1_fgkus"]
+[ext_resource type="FontFile" uid="uid://b6206lwyrp4v1" path="res://font/Peaberry_Pixel_Font/Peaberry_Pixel_Font/Peaberry Regular Spacing/Peaberry-Bold.woff" id="1_s4lrb"]
+[ext_resource type="FontFile" uid="uid://bytyfoantv1eg" path="res://font/Peaberry_Pixel_Font/Peaberry_Pixel_Font/Peaberry Monospace/PeaberryMono.ttf" id="2_mgrm8"]
 
 [node name="TitleScreen" type="Control" unique_id=1916577886]
 layout_mode = 3
@@ -33,6 +35,7 @@ offset_bottom = -181.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.3529412, 0.24313726, 0.16862746, 1)
+theme_override_fonts/font = ExtResource("1_s4lrb")
 theme_override_font_sizes/font_size = 48
 text = "The Scattered Beads"
 
@@ -48,6 +51,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.41960785, 0.35686275, 0.29411766, 1)
 theme_override_constants/line_spacing = 6
+theme_override_fonts/font = ExtResource("2_mgrm8")
 theme_override_font_sizes/font_size = 20
 text = "Oh no! My beaded necklace broke and the beads scattered
 all over the dollhouse. They're too tiny to pick up from outside...
@@ -72,6 +76,7 @@ offset_bottom = 170.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.2901961, 0.2901961, 0.2901961, 1)
+theme_override_fonts/font = ExtResource("2_mgrm8")
 theme_override_font_sizes/font_size = 16
 text = "Move Doll: WASD / Arrow Keys
 Switch View: X
@@ -93,6 +98,7 @@ offset_right = 69.0
 offset_bottom = -63.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_s4lrb")
 theme_override_font_sizes/font_size = 24
 text = "Start Game"
 script = ExtResource("1_fgkus")

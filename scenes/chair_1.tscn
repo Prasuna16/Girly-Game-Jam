@@ -11,9 +11,6 @@ collision_layer = 4
 collision_mask = 6
 script = ExtResource("1_13wgv")
 
-[node name="TopPosition" type="Marker2D" parent="." unique_id=659086180]
-position = Vector2(0, 3)
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1091789173]
 texture = ExtResource("1_ncdyv")
 region_enabled = true

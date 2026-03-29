@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dfiel7pg83k4y"]
+
+[ext_resource type="Script" uid="uid://bi1odee07u06b" path="res://scripts/canvas_layer_ui.gd" id="1_4dhfy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qqa0t"]
+bg_color = Color(0.69135684, 0.6913568, 0.69135684, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4dhfy"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0.7137255, 0.75686276, 1)
+border_width_bottom = 2
+border_color = Color(0.78039217, 0.08235294, 0.52156866, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1334579808]
+script = ExtResource("1_4dhfy")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=534703208]
+offset_right = 280.0
+offset_bottom = 20.0
+theme_override_styles/background = SubResource("StyleBoxFlat_qqa0t")
+theme_override_styles/fill = SubResource("StyleBoxFlat_4dhfy")
+value = 100.0
+show_percentage = false

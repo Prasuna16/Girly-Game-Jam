@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cnevdf2sowdk8"]
+
+[ext_resource type="Texture2D" uid="uid://31nm12htfokn" path="res://sprites/lamp.png" id="1_72t4t"]
+[ext_resource type="Script" uid="uid://b3m5mwuhi5uig" path="res://scripts/light_area2d.gd" id="3_60c0r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_72t4t"]
+size = Vector2(2, 13)
+
+[sub_resource type="Gradient" id="Gradient_72t4t"]
+offsets = PackedFloat32Array(0, 0.26183432, 1)
+colors = PackedColorArray(1, 0.9764706, 0.76862746, 1, 0.98039216, 0.81960785, 0.6862745, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hxjgs"]
+gradient = SubResource("Gradient_72t4t")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxjgs"]
+size = Vector2(13, 25)
+
+[node name="lamp" type="StaticBody2D" unique_id=1775355683]
+collision_layer = 4
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=291495069]
+position = Vector2(0, 1.1920929e-07)
+scale = Vector2(0.6354167, 0.81249994)
+texture = ExtResource("1_72t4t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=152362678]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_72t4t")
+
+[node name="LampLight2D" type="PointLight2D" parent="." unique_id=402987131]
+position = Vector2(-1.1920929e-07, -6)
+scale = Vector2(0.12500001, 0.125)
+shadow_filter = 1
+texture = SubResource("GradientTexture2D_hxjgs")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1028636469]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("3_60c0r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=712104367]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_hxjgs")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

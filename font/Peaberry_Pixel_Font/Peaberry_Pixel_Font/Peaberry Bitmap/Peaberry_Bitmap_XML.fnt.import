@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://stgbyvw7qc5q"
+path="res://.godot/imported/Peaberry_Bitmap_XML.fnt-8be0e5b574ed296fcd0083c555d54590.fontdata"
+
+[deps]
+
+source_file="res://font/Peaberry_Pixel_Font/Peaberry_Pixel_Font/Peaberry Bitmap/Peaberry_Bitmap_XML.fnt"
+dest_files=["res://.godot/imported/Peaberry_Bitmap_XML.fnt-8be0e5b574ed296fcd0083c555d54590.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

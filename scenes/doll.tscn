@@ -7,42 +7,134 @@ script/source = "extends CharacterBody2D
 
 @onready var bead_counter = %BeadCounter
 @onready var win_layer: Control = %WinLayer
+@onready var fail_layer: Control = %FailLayer
+@onready var footstep_timer = $FootstepTimer
 const SPEED = 70.0
 
+var failed = false
+
 var beads = 0
-var can_climb = false
-var climb_target = Vector2.ZERO
+
+var torch_life = 100.0
+var drain_speed = 1
+var torch_charging = false
+signal torch_changed(new_value)
+
+var active_bubble = null
+var bubble_tween: Tween
+var bubble_duration = 3.0
+var current_sender_id: String = \"\"
+var current_text: String = \"\"
+
+func _process(delta: float) -> void:
+	if failed or not get_parent().game_started:
+		return
+	if torch_life > 0 and not torch_charging:
+		torch_life -= drain_speed * delta
+		torch_life = max(torch_life, 0)
+		torch_changed.emit(torch_life)
+
+	if torch_life <= 0:
+		failed = true
+		show_failed_ui()
+
 
 func _physics_process(delta: float) -> void:
+	if failed or not get_parent().game_started:
+		return
 	var direction := Input.get_vector(\"left\", \"right\", \"up\", \"down\")
 	velocity = direction * SPEED
-	
-	#if Input.is_action_just_pressed(\"jump\"):
-		#try_climb()
 
 	move_and_slide()
+	
+func play_doll_step():
+	var random_pitch = randf_range(0.8, 1.2)
+	GameState.play_sfx(\"res://audio/doll_step.mp3\", -6.0, random_pitch, 0.3)
+
+func _ready():
+	GameState.request_bubble.connect(_on_request_bubble)
+	GameState.cancel_bubble.connect(_on_cancel_bubble)
+
+func _on_request_bubble(text: String, sender_id: String):
+	if GameState.doll_mode:
+		_show_as_bubble(text, sender_id)
+	else:
+		_show_as_subtitle(text)
+
+func _show_as_bubble(text: String, sender_id: String):
+	if current_sender_id != sender_id:
+		_cancel_bubble_instantly()
+	else:
+		if text == current_text or sender_id == \"lamp\":
+			return
+		else:
+			_cancel_bubble_instantly()
+	
+	current_text = text
+	current_sender_id = sender_id
+
+	var bubble_scene = load(\"res://scenes/thought_bubble.tscn\")
+	GameState.play_sfx(\"res://audio/bubble_pop.mp3\", -30.0, 1.1)
+	active_bubble = bubble_scene.instantiate()
+	# 1. Find your existing CanvasLayer (change \"UI\" to your layer's name)
+	var ui_layer = get_tree().root.find_child(\"CanvasLayer\", true, false)
+	ui_layer.add_child(active_bubble)
+	
+	# 2. Tell the bubble which Doll it belongs to
+	active_bubble.target_node = self 
+	active_bubble.show_text(text)
+
+	# Start a \"Kill Timer\" using a Tween
+	bubble_tween = create_tween()
+	bubble_tween.tween_interval(bubble_duration)
+	bubble_tween.finished.connect(_cancel_bubble_instantly)
+
+func _on_cancel_bubble(sender_id: String):
+	if current_sender_id == sender_id:
+		_cancel_bubble_instantly()
+
+func _cancel_bubble_instantly():
+	if bubble_tween:
+		bubble_tween.kill() # Stop the timer
+	if active_bubble:
+		active_bubble.queue_free()
+		active_bubble = null
+	if current_sender_id != \"lamp\":
+		current_sender_id = \"\"
+		current_text = \"\"
+
+func _show_as_subtitle(text: String):
+	var label = get_tree().root.find_child(\"SubtitleLabel\", true, false)
+	if label:
+		label.text = \"[center][i]\" + text + \"[/i][/center]\"
+		label.show()
+		
+		# Simple timer to hide it
+		await get_tree().create_timer(bubble_duration).timeout
+		label.hide()
 
 func collect_beads():
 	GameState.bead_count += 1
+	GameState.play_sfx(\"res://audio/bead_collect.mp3\", -16, 1, 2)
 	bead_counter.text = \"Beads: %d / %d\" % [GameState.bead_count, GameState.total_beads]
 	if GameState.bead_count >= GameState.total_beads:
 		show_win()
 
 func show_win():
+	GameState.play_sfx(\"res://audio/win_sound.mp3\")
 	win_layer.visible = true
-
-func try_climb():
-	var chairs = get_tree().get_nodes_in_group(\"chairs\")
-	for chair in chairs:
-		if global_position.distance_to(chair.global_position) < 40:
-			var top = chair.get_node(\"TopPosition\")
-			global_position = top.global_position
+	
+func show_failed_ui():
+	GameState.play_sfx(\"res://audio/fail_sound.mp3\")
+	fail_layer.visible = true
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u8vuu"]
-size = Vector2(6, 10.5)
+size = Vector2(6, 11.25)
 
 [node name="Doll" type="CharacterBody2D" unique_id=2021980770]
+collision_layer = 2
+collision_mask = 5
 script = SubResource("GDScript_u8vuu")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=623342461]
@@ -52,10 +144,3 @@ texture = ExtResource("1_d6m6c")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1378343419]
 shape = SubResource("RectangleShape2D_u8vuu")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=524516457]
-zoom = Vector2(6, 6)
-limit_left = -241
-limit_top = -161
-limit_right = 113
-limit_bottom = 98

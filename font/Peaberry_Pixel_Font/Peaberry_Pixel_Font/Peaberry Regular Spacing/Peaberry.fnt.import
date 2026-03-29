@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://8j5is7frraig"
+path="res://.godot/imported/Peaberry.fnt-a7c555f9fa039b45a30790efdb235160.fontdata"
+
+[deps]
+
+source_file="res://font/Peaberry_Pixel_Font/Peaberry_Pixel_Font/Peaberry Regular Spacing/Peaberry.fnt"
+dest_files=["res://.godot/imported/Peaberry.fnt-a7c555f9fa039b45a30790efdb235160.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

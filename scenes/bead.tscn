@@ -26,7 +26,6 @@ collision_mask = 6
 script = SubResource("GDScript_dpt5s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1670559694]
-self_modulate = Color(4.76654, 1.1927984, 3.7954454, 1)
 position = Vector2(-10, -11)
 scale = Vector2(0.4, 0.40000004)
 texture = ExtResource("1_8rpe2")

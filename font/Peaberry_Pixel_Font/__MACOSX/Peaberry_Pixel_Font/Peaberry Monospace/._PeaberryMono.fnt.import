@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bavfielk2giye"
+path="res://.godot/imported/._PeaberryMono.fnt-d9eeaaf44c89dd629529fab8095ace29.fontdata"
+
+[deps]
+
+source_file="res://font/Peaberry_Pixel_Font/__MACOSX/Peaberry_Pixel_Font/Peaberry Monospace/._PeaberryMono.fnt"
+dest_files=["res://.godot/imported/._PeaberryMono.fnt-d9eeaaf44c89dd629529fab8095ace29.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

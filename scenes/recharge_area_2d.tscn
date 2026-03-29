@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dd04fdgqf2wlw"]
+
+[ext_resource type="Script" uid="uid://c0n68vfl06i8m" path="res://scripts/recharge_area.gd" id="1_m8fqo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wtiar"]
+size = Vector2(40, 40)
+
+[sub_resource type="Gradient" id="Gradient_8f2a8"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qs20j"]
+gradient = SubResource("Gradient_8f2a8")
+fill = 2
+
+[node name="RechargeArea2D" type="Area2D" unique_id=27593859]
+script = ExtResource("1_m8fqo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1509453323]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_wtiar")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1841591515]
+position = Vector2(-1.0000005, -4.7683716e-07)
+scale = Vector2(0.625, 0.625)
+texture = SubResource("GradientTexture2D_qs20j")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=151222356]
+offset_left = -21.0
+offset_top = -20.0
+offset_right = 19.0
+offset_bottom = 20.0
