@@ -5,6 +5,11 @@ var max_light_energy = 1.2
 
 @onready var doll = get_parent()
 
+func _ready() -> void:
+	# PointLight2D shadow_enabled breaks on iOS/iPadOS/mobile WebGL2 in Godot 4
+	if OS.has_feature("web_ios") or OS.has_feature("web_android") or OS.has_feature("ios") or OS.has_feature("android") or DisplayServer.is_touchscreen_available():
+		shadow_enabled = false
+
 func _process(delta: float) -> void:
 	# 2. Calculate the 'Power Ratio' (0.0 to 1.0)
 	var power = doll.torch_life / 100.0

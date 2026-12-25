@@ -10,6 +10,8 @@ var human_zoom = Vector2(2.5, 2.5)
 var doll_zoom = Vector2(5.0, 5.0)
 var shake_strength: float = 0.0
 var ambient_player: AudioStreamPlayer = null
+var zoom_tween: Tween = null
+var mode_atmosphere: CanvasLayer = null
 
 var game_started: bool = false
 
@@ -63,6 +65,13 @@ func toggle_mode():
 		var tween = create_tween()
 		tween.tween_property(light, "energy", 1.5, 0.04)
 		tween.tween_property(light, "energy", 1.0, 0.08)
+	var target_zoom = doll_zoom if GameState.doll_mode else human_zoom
+	if zoom_tween:
+		zoom_tween.kill()
+	zoom_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	zoom_tween.tween_property(cam, "zoom", target_zoom, 0.45)
+	if mode_atmosphere:
+		mode_atmosphere.set_doll_mode(GameState.doll_mode)
 
 func _ready():
 	# Starting position
@@ -70,6 +79,7 @@ func _ready():
 	_start_ambient_hum()
 	_setup_mobile_controls()
 	_setup_settings_menu()
+	_setup_mode_atmosphere()
 	GameState.settings_changed.connect(_on_settings_changed)
 
 	# 1. Start in the dark
@@ -94,8 +104,6 @@ func _physics_process(_delta):
 	update_camera_logic()
 
 func update_camera_logic():
-	var target_zoom = doll_zoom if GameState.doll_mode else human_zoom
-	cam.zoom = cam.zoom.lerp(target_zoom, 0.05)
 	cam.limit_enabled = false
 	cam.position = cam.position.lerp(doll.global_position, 0.1)
 	if shake_strength > 0.05:
@@ -128,6 +136,12 @@ func _setup_settings_menu():
 	var menu_script = load("res://scripts/settings_menu.gd")
 	if menu_script:
 		add_child(menu_script.new())
+
+func _setup_mode_atmosphere():
+	var atm_script = load("res://scripts/mode_atmosphere.gd")
+	if atm_script:
+		mode_atmosphere = atm_script.new()
+		add_child(mode_atmosphere)
 
 func _setup_mobile_controls():
 	var controls_script = load("res://scripts/mobile_controls.gd")
