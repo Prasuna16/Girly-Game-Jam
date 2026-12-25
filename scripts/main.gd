@@ -9,6 +9,7 @@ var follow_speed = 0.05
 var human_zoom = Vector2(2.5, 2.5)
 var doll_zoom = Vector2(5.0, 5.0)
 var shake_strength: float = 0.0
+var ambient_player: AudioStreamPlayer = null
 
 var game_started: bool = false
 
@@ -48,14 +49,15 @@ func begin_game():
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_size"):
 		toggle_mode()
-	if not game_started and (event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed)):
+	if not game_started and (event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed) or (event is InputEventScreenTouch and event.pressed)):
 		show_next_intro_step()
 
 func toggle_mode():
 	GameState.doll_mode = !GameState.doll_mode
 	doll.set_physics_process(GameState.doll_mode)
-	shake_strength = 4.0
-	GameState.play_sfx("res://audio/torch_on.mp3", -14.0, 1.6 if GameState.doll_mode else 0.9, 0.15)
+	if GameState.screen_shake_enabled:
+		shake_strength = 4.0
+	GameState.play_sfx("res://audio/torch_on.mp3", 2.0, 1.6 if GameState.doll_mode else 0.9, 0.35)
 	var light = $Doll/DollLight2D
 	if light.visible:
 		var tween = create_tween()
@@ -66,6 +68,9 @@ func _ready():
 	# Starting position
 	cam.position = doll.global_position
 	_start_ambient_hum()
+	_setup_mobile_controls()
+	_setup_settings_menu()
+	GameState.settings_changed.connect(_on_settings_changed)
 
 	# 1. Start in the dark
 	# Make sure your UI (Torch Bar) is hidden initially
@@ -103,13 +108,33 @@ func update_camera_logic():
 func _start_ambient_hum():
 	if not ResourceLoader.exists("res://audio/charging_sound.mp3"):
 		return
-	var hum = AudioStreamPlayer.new()
-	hum.stream = load("res://audio/charging_sound.mp3")
-	hum.volume_db = -34.0
-	hum.pitch_scale = 0.55
-	add_child(hum)
-	hum.finished.connect(hum.play)
-	hum.play()
+	ambient_player = AudioStreamPlayer.new()
+	ambient_player.stream = load("res://audio/charging_sound.mp3")
+	ambient_player.volume_db = -18.0
+	ambient_player.pitch_scale = 0.55
+	add_child(ambient_player)
+	ambient_player.finished.connect(func(): if GameState.ambient_enabled: ambient_player.play())
+	if GameState.ambient_enabled:
+		ambient_player.play()
+
+func _on_settings_changed():
+	if ambient_player:
+		if GameState.ambient_enabled and not ambient_player.playing:
+			ambient_player.play()
+		elif not GameState.ambient_enabled and ambient_player.playing:
+			ambient_player.stop()
+
+func _setup_settings_menu():
+	var menu_script = load("res://scripts/settings_menu.gd")
+	if menu_script:
+		add_child(menu_script.new())
+
+func _setup_mobile_controls():
+	var controls_script = load("res://scripts/mobile_controls.gd")
+	if controls_script:
+		var controls = controls_script.new()
+		controls.main_ref = self
+		add_child(controls)
 
 func flicker_torch_on():
 	var light = $Doll/DollLight2D # Adjust path to your light node

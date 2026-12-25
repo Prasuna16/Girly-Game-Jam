@@ -14,6 +14,7 @@ const SPEED = 70.0
 var failed = false
 var won = false
 var step_cooldown: float = 0.0
+var elapsed_time: float = 0.0
 
 var beads = 0
 
@@ -31,6 +32,7 @@ var current_text: String = \"\"
 func _process(delta: float) -> void:
 	if failed or won or not get_parent().game_started:
 		return
+	elapsed_time += delta
 	if torch_life > 0 and not torch_charging:
 		torch_life -= drain_speed * delta
 		torch_life = max(torch_life, 0)
@@ -45,6 +47,8 @@ func _physics_process(delta: float) -> void:
 	if failed or won or not get_parent().game_started:
 		return
 	var direction := Input.get_vector(\"left\", \"right\", \"up\", \"down\")
+	if direction == Vector2.ZERO:
+		direction = GameState.touch_move_vector
 	velocity = direction * SPEED
 
 	move_and_slide()
@@ -57,11 +61,9 @@ func _physics_process(delta: float) -> void:
 		step_cooldown = 0.0
 	
 func play_doll_step():
-	var random_pitch = randf_range(0.8, 1.2)
 	if ResourceLoader.exists(\"res://audio/doll_step.mp3\"):
+		var random_pitch = randf_range(0.8, 1.2)
 		GameState.play_sfx(\"res://audio/doll_step.mp3\", -6.0, random_pitch, 0.3)
-	else:
-		GameState.play_sfx(\"res://audio/bubble_pop.mp3\", -34.0, randf_range(1.6, 2.0), 0.06)
 
 func _ready():
 	GameState.request_bubble.connect(_on_request_bubble)
@@ -135,6 +137,27 @@ func collect_beads():
 func show_win():
 	won = true
 	GameState.play_sfx(\"res://audio/win_sound.mp3\")
+	var lamp_energy: float = 0.0
+	var lamp_max: float = 0.0
+	for lamp in get_tree().get_nodes_in_group(\"lamps\"):
+		lamp_energy += lamp.available_energy
+		lamp_max += lamp.max_lamp_energy
+	var total_left = torch_life + lamp_energy
+	var total_max = 100.0 + lamp_max
+	var ratio = total_left / total_max if total_max > 0.0 else 0.0
+	var rank = \"C\"
+	if ratio >= 0.70:
+		rank = \"S\"
+	elif ratio >= 0.45:
+		rank = \"A\"
+	elif ratio >= 0.25:
+		rank = \"B\"
+	var mins = int(elapsed_time) / 60
+	var secs = int(elapsed_time) % 60
+	var lamp_pct = int(round((lamp_energy / lamp_max) * 100.0)) if lamp_max > 0.0 else 0
+	var msg = win_layer.get_node_or_null(\"MessageText\")
+	if msg:
+		msg.text = \"You rebuilt the necklace!\\nRank: %s  |  Time: %02d:%02d\\nTorch: %d%%  |  Lamp: %d%%\" % [rank, mins, secs, int(round(torch_life)), lamp_pct]
 	win_layer.visible = true
 	
 func show_failed_ui():

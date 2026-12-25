@@ -12,6 +12,7 @@ var base_light_scale: float = 1.0
 var sender_id = "lamp"
 
 func _ready():
+	add_to_group("lamps")
 	if lamp_light:
 		base_light_scale = lamp_light.texture_scale
 

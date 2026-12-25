@@ -4,9 +4,46 @@ var doll_mode = true
 var bead_count = 0
 var total_beads = 8
 var collected_keys = []
+var touch_move_vector: Vector2 = Vector2.ZERO
+
+# User Settings
+var control_mode: String = "auto" # "auto", "keyboard", "touch"
+var sound_enabled: bool = true
+var master_volume: float = 1.0
+var ambient_enabled: bool = true
+var screen_shake_enabled: bool = true
 
 signal request_bubble(text: String, sender_id: String)
 signal cancel_bubble(sender_id: String)
+signal settings_changed()
+
+const SETTINGS_PATH := "user://settings.cfg"
+
+func _ready() -> void:
+	load_settings()
+
+func save_settings() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("controls", "mode", control_mode)
+	cfg.set_value("audio", "sound_enabled", sound_enabled)
+	cfg.set_value("audio", "master_volume", master_volume)
+	cfg.set_value("audio", "ambient_enabled", ambient_enabled)
+	cfg.set_value("video", "screen_shake", screen_shake_enabled)
+	cfg.save(SETTINGS_PATH)
+
+func load_settings() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_PATH) == OK:
+		control_mode = cfg.get_value("controls", "mode", "auto")
+		sound_enabled = cfg.get_value("audio", "sound_enabled", true)
+		master_volume = cfg.get_value("audio", "master_volume", 1.0)
+		ambient_enabled = cfg.get_value("audio", "ambient_enabled", true)
+		screen_shake_enabled = cfg.get_value("video", "screen_shake", true)
+	apply_audio_settings()
+
+func apply_audio_settings() -> void:
+	AudioServer.set_bus_mute(0, not sound_enabled)
+	AudioServer.set_bus_volume_db(0, linear_to_db(max(master_volume, 0.001)))
 
 func play_sfx(path: String, volume: float = -12.0, pitch: float = 1.0, length: float = 0.0, start_point: float = 0.0):
 	# 1. Create a new audio node
@@ -51,3 +88,4 @@ func reset_game():
 	doll_mode = true
 	bead_count = 0
 	collected_keys = []
+	touch_move_vector = Vector2.ZERO
