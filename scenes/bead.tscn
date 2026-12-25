@@ -5,6 +5,24 @@
 [sub_resource type="GDScript" id="GDScript_dpt5s"]
 script/source = "extends Area2D
 
+@onready var sprite: Sprite2D = $Sprite2D
+var base_scale: Vector2
+var doll_ref: Node = null
+
+func _ready() -> void:
+	base_scale = sprite.scale
+	doll_ref = get_tree().root.find_child(\"Doll\", true, false)
+
+func _process(_delta: float) -> void:
+	if not is_instance_valid(doll_ref):
+		return
+	if doll_ref.torch_life < 35.0 and doll_ref.torch_life > 0.0:
+		var pulse = (sin(Time.get_ticks_msec() * 0.008) + 1.0) * 0.5
+		sprite.modulate = Color(1.0, 1.0, 1.0).lerp(Color(1.8, 1.4, 1.7), pulse)
+		sprite.scale = base_scale * lerp(1.0, 1.25, pulse)
+	else:
+		sprite.modulate = Color(1.0, 1.0, 1.0)
+		sprite.scale = base_scale
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == \"Doll\":
@@ -15,10 +33,6 @@ func _on_body_entered(body: Node2D) -> void:
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dpt5s"]
 radius = 2.0
-
-[sub_resource type="Environment" id="Environment_8rpe2"]
-background_mode = 3
-glow_enabled = true
 
 [node name="Bead" type="Area2D" unique_id=608549375]
 collision_layer = 4
@@ -34,8 +48,5 @@ region_rect = Rect2(15.945582, -0.013345242, 8.11317, 8.042004)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1267365935]
 position = Vector2(-10, -11)
 shape = SubResource("CircleShape2D_dpt5s")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=491076156]
-environment = SubResource("Environment_8rpe2")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

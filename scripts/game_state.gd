@@ -6,7 +6,7 @@ var total_beads = 8
 var collected_keys = []
 
 signal request_bubble(text: String, sender_id: String)
-signal cancel_bubble()
+signal cancel_bubble(sender_id: String)
 
 func play_sfx(path: String, volume: float = -12.0, pitch: float = 1.0, length: float = 0.0, start_point: float = 0.0):
 	# 1. Create a new audio node

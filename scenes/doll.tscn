@@ -12,6 +12,8 @@ script/source = "extends CharacterBody2D
 const SPEED = 70.0
 
 var failed = false
+var won = false
+var step_cooldown: float = 0.0
 
 var beads = 0
 
@@ -27,7 +29,7 @@ var current_sender_id: String = \"\"
 var current_text: String = \"\"
 
 func _process(delta: float) -> void:
-	if failed or not get_parent().game_started:
+	if failed or won or not get_parent().game_started:
 		return
 	if torch_life > 0 and not torch_charging:
 		torch_life -= drain_speed * delta
@@ -40,16 +42,26 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if failed or not get_parent().game_started:
+	if failed or won or not get_parent().game_started:
 		return
 	var direction := Input.get_vector(\"left\", \"right\", \"up\", \"down\")
 	velocity = direction * SPEED
 
 	move_and_slide()
+	if direction != Vector2.ZERO:
+		step_cooldown -= delta
+		if step_cooldown <= 0.0:
+			play_doll_step()
+			step_cooldown = 0.32
+	else:
+		step_cooldown = 0.0
 	
 func play_doll_step():
 	var random_pitch = randf_range(0.8, 1.2)
-	GameState.play_sfx(\"res://audio/doll_step.mp3\", -6.0, random_pitch, 0.3)
+	if ResourceLoader.exists(\"res://audio/doll_step.mp3\"):
+		GameState.play_sfx(\"res://audio/doll_step.mp3\", -6.0, random_pitch, 0.3)
+	else:
+		GameState.play_sfx(\"res://audio/bubble_pop.mp3\", -34.0, randf_range(1.6, 2.0), 0.06)
 
 func _ready():
 	GameState.request_bubble.connect(_on_request_bubble)
@@ -121,6 +133,7 @@ func collect_beads():
 		show_win()
 
 func show_win():
+	won = true
 	GameState.play_sfx(\"res://audio/win_sound.mp3\")
 	win_layer.visible = true
 	

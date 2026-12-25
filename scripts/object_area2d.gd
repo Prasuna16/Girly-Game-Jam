@@ -3,8 +3,13 @@ extends CharacterBody2D
 
 var dragging = false
 var last_mouse_pos = Vector2.ZERO
+var is_hovered = false
+var base_modulate: Color = Color.WHITE
 
 const DRAG_SPEED = 10
+
+func _ready() -> void:
+	base_modulate = modulate
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -65,7 +70,26 @@ func has_line_of_sight(doll_pos: Vector2) -> bool:
 		#move_with_collision(motion)
 
 func _process(delta: float) -> void:
-	if dragging and !GameState.doll_mode:
+	if GameState.doll_mode:
+		if is_hovered or dragging:
+			is_hovered = false
+			dragging = false
+			modulate = base_modulate
+			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+		return
+
+	var hovered_now = is_mouse_over()
+	if hovered_now or dragging:
+		if not is_hovered:
+			is_hovered = true
+		modulate = base_modulate * Color(1.3, 1.3, 1.15)
+		Input.set_default_cursor_shape(Input.CURSOR_DRAG if dragging else Input.CURSOR_POINTING_HAND)
+	elif is_hovered:
+		is_hovered = false
+		modulate = base_modulate
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+	if dragging:
 		var mouse_pos = get_global_mouse_position()
 		var motion = (mouse_pos - last_mouse_pos).limit_length(DRAG_SPEED)
 		last_mouse_pos = mouse_pos
