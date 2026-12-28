@@ -10,6 +10,7 @@ var sound_cooldown: bool = false
 
 var base_light_scale: float = 1.0
 var sender_id = "lamp"
+var hinted_lamp_limit: bool = false
 
 func _ready():
 	add_to_group("lamps")
@@ -25,7 +26,11 @@ func _process(delta: float) -> void:
 				# Only recharge if the Doll is below 100% (The Threshold)
 				if body.torch_life < 98.0:
 					play_recharge_sound()
-					GameState.request_bubble.emit("Recharging my torch!", sender_id)
+					if not hinted_lamp_limit:
+						hinted_lamp_limit = true
+						GameState.request_bubble.emit("Recharging! Careful—this lamp has limited energy too.", sender_id)
+					else:
+						GameState.request_bubble.emit("Recharging my torch!", sender_id)
 					transfer_logic(body, delta)
 				else:
 					GameState.request_bubble.emit("Torch already has enough energy!", sender_id)

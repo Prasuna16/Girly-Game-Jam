@@ -14,7 +14,9 @@ func _ready() -> void:
 	layer = 20
 	_build_ui()
 	GameState.settings_changed.connect(_apply_visibility)
+	GameState.mode_changed.connect(_on_mode_changed)
 	_apply_visibility()
+	_update_mode_label()
 
 func _apply_visibility() -> void:
 	match GameState.control_mode:
@@ -84,11 +86,15 @@ func _on_mode_pressed() -> void:
 		main_ref.toggle_mode()
 		_update_mode_label()
 
+func _on_mode_changed(_is_doll_mode: bool) -> void:
+	_update_mode_label()
+
 func _update_mode_label() -> void:
 	if mode_button:
 		mode_button.text = "Human\nMode" if GameState.doll_mode else "Doll\nMode"
 	if joy_base:
 		joy_base.visible = GameState.doll_mode
+		joy_base.modulate.a = 1.0
 		if not GameState.doll_mode:
 			_reset_joystick()
 

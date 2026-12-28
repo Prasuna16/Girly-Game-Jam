@@ -11,17 +11,13 @@ var doll_zoom = Vector2(5.0, 5.0)
 var shake_strength: float = 0.0
 var ambient_player: AudioStreamPlayer = null
 var zoom_tween: Tween = null
-var mode_atmosphere: CanvasLayer = null
 
 var game_started: bool = false
 
 var intro_step: int = 0
 var intro_messages: Array[String] = [
-	"Oh it's so dark..good thing I have a torch!",
-	"Unfortunately, it also has very limited energy.",
-	"I need to collect all the beads before the light runs out!",
-	"There is probably a light source inside the house to recharge...",
-	"But it likely has limited energy, too. I must be quick!"
+	"Oh, it's so dark... good thing I have my torch!",
+	"My necklace beads are scattered everywhere—let's find them!"
 ]
 
 func show_next_intro_step():
@@ -31,9 +27,9 @@ func show_next_intro_step():
 	if intro_step < intro_messages.size():
 		GameState.request_bubble.emit(intro_messages[intro_step], "Doll")
 
-		if intro_step == 1:
+		if intro_step == 0:
 			flicker_torch_on()
-		intro_timer.start(3.5)
+		intro_timer.start(3.8)
 		intro_step += 1
 	else:
 		begin_game()
@@ -55,7 +51,12 @@ func _input(event: InputEvent) -> void:
 		show_next_intro_step()
 
 func toggle_mode():
-	GameState.doll_mode = !GameState.doll_mode
+	set_doll_mode(!GameState.doll_mode)
+
+func set_doll_mode(enabled: bool):
+	if GameState.doll_mode == enabled:
+		return
+	GameState.doll_mode = enabled
 	doll.set_physics_process(GameState.doll_mode)
 	if GameState.screen_shake_enabled:
 		shake_strength = 4.0
@@ -70,8 +71,7 @@ func toggle_mode():
 		zoom_tween.kill()
 	zoom_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	zoom_tween.tween_property(cam, "zoom", target_zoom, 0.45)
-	if mode_atmosphere:
-		mode_atmosphere.set_doll_mode(GameState.doll_mode)
+	GameState.mode_changed.emit(GameState.doll_mode)
 
 func _ready():
 	# Starting position
@@ -79,7 +79,6 @@ func _ready():
 	_start_ambient_hum()
 	_setup_mobile_controls()
 	_setup_settings_menu()
-	_setup_mode_atmosphere()
 	GameState.settings_changed.connect(_on_settings_changed)
 
 	# 1. Start in the dark
@@ -136,12 +135,6 @@ func _setup_settings_menu():
 	var menu_script = load("res://scripts/settings_menu.gd")
 	if menu_script:
 		add_child(menu_script.new())
-
-func _setup_mode_atmosphere():
-	var atm_script = load("res://scripts/mode_atmosphere.gd")
-	if atm_script:
-		mode_atmosphere = atm_script.new()
-		add_child(mode_atmosphere)
 
 func _setup_mobile_controls():
 	var controls_script = load("res://scripts/mobile_controls.gd")

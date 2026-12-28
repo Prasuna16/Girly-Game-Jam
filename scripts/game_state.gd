@@ -5,6 +5,7 @@ var bead_count = 0
 var total_beads = 8
 var collected_keys = []
 var touch_move_vector: Vector2 = Vector2.ZERO
+var active_drag_object: Node = null
 
 # User Settings
 var control_mode: String = "auto" # "auto", "keyboard", "touch"
@@ -16,6 +17,7 @@ var screen_shake_enabled: bool = true
 signal request_bubble(text: String, sender_id: String)
 signal cancel_bubble(sender_id: String)
 signal settings_changed()
+signal mode_changed(is_doll_mode: bool)
 
 const SETTINGS_PATH := "user://settings.cfg"
 
@@ -89,3 +91,4 @@ func reset_game():
 	bead_count = 0
 	collected_keys = []
 	touch_move_vector = Vector2.ZERO
+	active_drag_object = null
