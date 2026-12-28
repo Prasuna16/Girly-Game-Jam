@@ -20,3 +20,10 @@ web_build/
 *.wasm
 *.pck
 *.tmp
+
+# Android builds & keystores
+android_build/
+*.aab
+*.apk
+*.keystore
+*.jks

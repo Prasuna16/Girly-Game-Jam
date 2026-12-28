@@ -1,38 +1,5 @@
 extends CharacterBody2D
 
-class SelectionRing extends Node2D:
-	var radius: float = 12.0
-	var elapsed: float = 0.0
-
-	func _ready() -> void:
-		z_index = 20
-		light_mask = 0
-		var mat := CanvasItemMaterial.new()
-		mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
-		material = mat
-
-	func _process(delta: float) -> void:
-		if not visible:
-			return
-		elapsed += delta
-		queue_redraw()
-
-	func _draw() -> void:
-		var pulse: float = 1.0 + sin(elapsed * 6.0) * 0.08
-		var r: float = radius * pulse
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 32, Color(1.0, 0.85, 0.45, 0.85), 1.6, true)
-		draw_arc(Vector2.ZERO, r + 2.2, 0.0, TAU, 32, Color(1.0, 0.72, 0.82, 0.35), 1.2, true)
-		var dirs: Array[Vector2] = [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]
-		for d in dirs:
-			var p: Vector2 = d * (r + 3.0)
-			var perp: Vector2 = Vector2(-d.y, d.x)
-			var pts := PackedVector2Array([
-				p + d * 2.6,
-				p - d * 0.6 + perp * 2.0,
-				p - d * 0.6 - perp * 2.0
-			])
-			draw_colored_polygon(pts, Color(1.0, 0.90, 0.55, 0.9))
-
 var dragging: bool = false
 var is_selected: bool = false
 var pressed_on_self: bool = false
@@ -45,7 +12,6 @@ var sprite_node: Sprite2D = null
 var base_sprite_scale: Vector2 = Vector2.ONE
 var base_z_index: int = 0
 var lift_tween: Tween = null
-var selection_ring: Node2D = null
 
 const DRAG_SPEED: float = 14.0
 const TOUCH_GRAB_RADIUS: float = 24.0
@@ -58,35 +24,19 @@ func _ready() -> void:
 	sprite_node = get_node_or_null("Sprite2D")
 	if sprite_node:
 		base_sprite_scale = sprite_node.scale
-	selection_ring = SelectionRing.new()
-	selection_ring.radius = _estimate_ring_radius()
-	selection_ring.visible = false
-	add_child(selection_ring)
-
-func _estimate_ring_radius() -> float:
-	var col: CollisionShape2D = get_node_or_null("CollisionShape2D")
-	if col and col.shape is RectangleShape2D:
-		var rect_shape: RectangleShape2D = col.shape
-		return maxf(rect_shape.size.x, rect_shape.size.y) * 0.6 + 3.0
-	if col and col.shape is CircleShape2D:
-		var circ_shape: CircleShape2D = col.shape
-		return circ_shape.radius + 4.0
-	return 12.0
 
 func select() -> void:
 	if GameState.selected_drag_object and is_instance_valid(GameState.selected_drag_object) and GameState.selected_drag_object != self:
 		GameState.selected_drag_object.deselect()
 	GameState.selected_drag_object = self
 	is_selected = true
-	if selection_ring:
-		selection_ring.visible = true
+	if not dragging:
+		modulate = base_modulate * Color(1.22, 1.22, 1.12)
 
 func deselect() -> void:
 	is_selected = false
 	if GameState.selected_drag_object == self:
 		GameState.selected_drag_object = null
-	if selection_ring:
-		selection_ring.visible = false
 	if not dragging and not is_hovered:
 		modulate = base_modulate
 

@@ -18,6 +18,12 @@ func _draw() -> void:
 		_draw_gear(c)
 	elif icon_type == "bulb":
 		_draw_bulb(c)
+	elif icon_type == "help":
+		_draw_help(c)
+	elif icon_type == "lock":
+		_draw_lock(c)
+	elif icon_type == "close":
+		_draw_close(c)
 
 func _draw_gear(c: Vector2) -> void:
 	var tooth_inner: float = 9.0
@@ -46,3 +52,18 @@ func _draw_bulb(c: Vector2) -> void:
 	draw_line(bulb_c + Vector2(-4.0, 7.2), bulb_c + Vector2(4.0, 7.2), icon_color, 2.2, true)
 	draw_line(bulb_c + Vector2(-3.2, 10.4), bulb_c + Vector2(3.2, 10.4), icon_color, 2.2, true)
 	draw_line(bulb_c + Vector2(-1.8, 13.0), bulb_c + Vector2(1.8, 13.0), icon_color, 2.0, true)
+
+func _draw_help(c: Vector2) -> void:
+	draw_arc(c + Vector2(0.0, -3.8), 5.2, -PI * 0.95, PI * 0.35, 20, icon_color, 2.6, true)
+	draw_line(c + Vector2(2.3, 0.8), c + Vector2(0.0, 4.2), icon_color, 2.6, true)
+	draw_circle(c + Vector2(0.0, 9.2), 1.9, icon_color)
+
+func _draw_lock(c: Vector2) -> void:
+	draw_arc(c + Vector2(0.0, -2.5), 4.8, PI, TAU, 16, icon_color, 2.4, true)
+	draw_rect(Rect2(c.x - 7.0, c.y - 2.0, 14.0, 11.0), icon_color, true)
+	draw_circle(c + Vector2(0.0, 2.8), 1.7, Color(0.18, 0.13, 0.20, 1.0))
+
+func _draw_close(c: Vector2) -> void:
+	var d: float = 6.5
+	draw_line(c + Vector2(-d, -d), c + Vector2(d, d), icon_color, 2.8, true)
+	draw_line(c + Vector2(d, -d), c + Vector2(-d, d), icon_color, 2.8, true)

@@ -1,5 +1,16 @@
 extends Node
 
+const LEVELS: Array[Dictionary] = [
+	{"id": 1, "name": "Ground Floor", "subtitle": "Find the scattered beads", "scene": "res://scenes/main.tscn"},
+	{"id": 2, "name": "The Attic", "subtitle": "Block the cold window drafts", "scene": "res://scenes/level_2.tscn"}
+]
+const PROGRESS_PATH: String = "user://progress.cfg"
+
+var current_level: int = 1
+var unlocked_level: int = 1
+var level_stars: Dictionary = {}
+var draft_drain_multiplier: float = 1.0
+
 var doll_mode = true
 var bead_count = 0
 var total_beads = 8
@@ -25,6 +36,50 @@ const SETTINGS_PATH := "user://settings.cfg"
 
 func _ready() -> void:
 	load_settings()
+	load_progress()
+
+func save_progress() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("progress", "unlocked_level", unlocked_level)
+	for level_def in LEVELS:
+		var lid: int = int(level_def["id"])
+		cfg.set_value("stars", "level_%d" % lid, int(level_stars.get(lid, 0)))
+	cfg.save(PROGRESS_PATH)
+
+func load_progress() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(PROGRESS_PATH) == OK:
+		unlocked_level = clampi(int(cfg.get_value("progress", "unlocked_level", 1)), 1, LEVELS.size())
+		level_stars = {}
+		for level_def in LEVELS:
+			var lid: int = int(level_def["id"])
+			var s: int = int(cfg.get_value("stars", "level_%d" % lid, 0))
+			if s > 0:
+				level_stars[lid] = clampi(s, 0, 3)
+
+func complete_level(level_id: int, stars: int) -> void:
+	var prev: int = int(level_stars.get(level_id, 0))
+	level_stars[level_id] = maxi(prev, clampi(stars, 0, 3))
+	if level_id >= unlocked_level and level_id < LEVELS.size():
+		unlocked_level = level_id + 1
+	save_progress()
+
+func get_level_stars(level_id: int) -> int:
+	return int(level_stars.get(level_id, 0))
+
+func has_next_level() -> bool:
+	return current_level < LEVELS.size()
+
+func load_level(level_id: int) -> void:
+	var clamped_id: int = clampi(level_id, 1, LEVELS.size())
+	var target_scene: String = str(LEVELS[clamped_id - 1]["scene"])
+	current_level = clamped_id
+	reset_game()
+	get_tree().change_scene_to_file(target_scene)
+
+func load_next_level() -> void:
+	if has_next_level():
+		load_level(current_level + 1)
 
 func save_settings() -> void:
 	var cfg := ConfigFile.new()
@@ -96,3 +151,4 @@ func reset_game():
 	active_drag_object = null
 	selected_drag_object = null
 	hints_remaining = 3
+	draft_drain_multiplier = 1.0

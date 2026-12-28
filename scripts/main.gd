@@ -4,6 +4,9 @@ extends Node2D
 @onready var doll: CharacterBody2D = $Doll
 @onready var intro_timer = $IntroTimer
 
+@export var level_id: int = 1
+@export var custom_intro_messages: Array[String] = []
+
 # Camera Settings
 var follow_speed = 0.05 
 var human_zoom = Vector2(3.5, 3.5)
@@ -68,6 +71,9 @@ func set_doll_mode(enabled: bool):
 	GameState.mode_changed.emit(GameState.doll_mode)
 
 func _ready():
+	GameState.current_level = level_id
+	if custom_intro_messages.size() > 0:
+		intro_messages = custom_intro_messages.duplicate()
 	# Snap camera zoom and position immediately on frame 1 (no Human-mode flash)
 	cam.position = doll.global_position
 	cam.zoom = doll_zoom if GameState.doll_mode else human_zoom
@@ -85,8 +91,17 @@ func _ready():
 	$Doll/DollLight2D.show()
 	flicker_torch_on()
 
-	# Defer the first intro thought bubble so Doll._ready() is connected first
+	# Defer bead count and first intro bubble so child nodes are ready
+	call_deferred("_sync_level_beads")
 	call_deferred("show_next_intro_step")
+
+func _sync_level_beads():
+	var count: int = get_tree().get_nodes_in_group("beads").size()
+	if count > 0:
+		GameState.total_beads = count
+	var counter: Label = get_node_or_null("CanvasLayer/BeadCounter")
+	if counter:
+		counter.text = "Beads: %d / %d" % [GameState.bead_count, GameState.total_beads]
 
 func _physics_process(_delta):
 	# Run the Camera Logic

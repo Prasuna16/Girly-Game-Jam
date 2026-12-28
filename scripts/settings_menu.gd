@@ -7,12 +7,20 @@ var sound_chk: CheckButton
 var vol_slider: HSlider
 var ambient_chk: CheckButton
 var shake_chk: CheckButton
+var on_title_screen: bool = false
 
 func _ready() -> void:
 	layer = 30
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if not on_title_screen:
+		get_tree().set_quit_on_go_back(false)
 	_build_ui()
 	_sync_from_state()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if not on_title_screen or overlay.visible:
+			toggle_menu()
 
 func _build_ui() -> void:
 	var root := Control.new()
@@ -24,9 +32,9 @@ func _build_ui() -> void:
 	var gear_btn := Button.new()
 	gear_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	gear_btn.offset_left = -64
-	gear_btn.offset_top = 42
+	gear_btn.offset_top = 18 if on_title_screen else 42
 	gear_btn.offset_right = -16
-	gear_btn.offset_bottom = 90
+	gear_btn.offset_bottom = 66 if on_title_screen else 90
 	gear_btn.focus_mode = Control.FOCUS_NONE
 	var gear_style := StyleBoxFlat.new()
 	gear_style.bg_color = Color(0.18, 0.13, 0.2, 0.8)
@@ -130,20 +138,28 @@ func _build_ui() -> void:
 	# Action Buttons
 	var btn_row := HBoxContainer.new()
 	btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	btn_row.add_theme_constant_override("separation", 16)
+	btn_row.add_theme_constant_override("separation", 12)
 	vbox.add_child(btn_row)
 
 	var resume_btn := Button.new()
-	resume_btn.text = "Resume"
-	resume_btn.custom_minimum_size = Vector2(130, 42)
+	resume_btn.text = "Close" if on_title_screen else "Resume"
+	resume_btn.custom_minimum_size = Vector2(130 if on_title_screen else 105, 42)
 	resume_btn.pressed.connect(toggle_menu)
 	btn_row.add_child(resume_btn)
 
 	var restart_btn := Button.new()
 	restart_btn.text = "Restart"
-	restart_btn.custom_minimum_size = Vector2(130, 42)
+	restart_btn.custom_minimum_size = Vector2(105, 42)
+	restart_btn.visible = not on_title_screen
 	restart_btn.pressed.connect(_on_restart)
 	btn_row.add_child(restart_btn)
+
+	var title_btn := Button.new()
+	title_btn.text = "Title"
+	title_btn.custom_minimum_size = Vector2(105, 42)
+	title_btn.visible = not on_title_screen
+	title_btn.pressed.connect(_on_title)
+	btn_row.add_child(title_btn)
 
 func _sync_from_state() -> void:
 	match GameState.control_mode:
@@ -157,11 +173,13 @@ func _sync_from_state() -> void:
 
 func toggle_menu() -> void:
 	overlay.visible = not overlay.visible
-	get_tree().paused = overlay.visible
+	if not on_title_screen:
+		get_tree().paused = overlay.visible
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		toggle_menu()
+		if not on_title_screen or overlay.visible:
+			toggle_menu()
 
 func _on_control_selected(idx: int) -> void:
 	GameState.control_mode = ["auto", "keyboard", "touch"][idx]
@@ -193,3 +211,8 @@ func _on_restart() -> void:
 	get_tree().paused = false
 	GameState.reset_game()
 	get_tree().reload_current_scene()
+
+func _on_title() -> void:
+	get_tree().paused = false
+	GameState.reset_game()
+	get_tree().change_scene_to_file("res://scenes/title_screen.tscn")

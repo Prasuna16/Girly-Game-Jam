@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 		return
 	elapsed_time += delta
 	if torch_life > 0 and not torch_charging:
-		var effective_drain = drain_speed * (1.0 if GameState.doll_mode else 1.5)
+		var effective_drain: float = drain_speed * (1.0 if GameState.doll_mode else 1.5) * GameState.draft_drain_multiplier
 		torch_life -= effective_drain * delta
 		torch_life = max(torch_life, 0)
 		torch_changed.emit(torch_life)
@@ -260,6 +260,38 @@ func show_win():
 	stats.text = \"Time: %02d:%02d   |   Torch: %d%%   |   Lamp: %d%%\" % [mins, secs, int(round(torch_life)), lamp_pct]
 
 	win_layer.visible = true
+	GameState.complete_level(GameState.current_level, stars)
+	if GameState.has_next_level():
+		var replay_btn: Button = win_layer.get_node_or_null(\"Button\")
+		var next_btn: Button = win_layer.get_node_or_null(\"NextLevelButton\")
+		if replay_btn:
+			replay_btn.anchor_left = 0.5
+			replay_btn.anchor_right = 0.5
+			replay_btn.offset_left = -205
+			replay_btn.offset_right = -15
+			replay_btn.offset_top = -206
+			replay_btn.offset_bottom = -158
+		if not next_btn:
+			next_btn = Button.new()
+			next_btn.name = \"NextLevelButton\"
+			next_btn.text = \"Next Level\"
+			next_btn.anchor_left = 0.5
+			next_btn.anchor_right = 0.5
+			next_btn.anchor_top = 1.0
+			next_btn.anchor_bottom = 1.0
+			next_btn.offset_left = 15
+			next_btn.offset_right = 205
+			next_btn.offset_top = -206
+			next_btn.offset_bottom = -158
+			if replay_btn:
+				var btn_font: Font = replay_btn.get_theme_font(\"font\")
+				if btn_font:
+					next_btn.add_theme_font_override(\"font\", btn_font)
+				next_btn.add_theme_font_size_override(\"font_size\", replay_btn.get_theme_font_size(\"font_size\"))
+				next_btn.add_theme_color_override(\"font_color\", Color(1.0, 0.96, 0.85, 1.0))
+			next_btn.pressed.connect(GameState.load_next_level)
+			win_layer.add_child(next_btn)
+		next_btn.visible = true
 	if stars_node and stars_node.has_method(\"animate_stars\"):
 		stars_node.animate_stars(stars)
 	

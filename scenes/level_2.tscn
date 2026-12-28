@@ -1,0 +1,494 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://civionngj7oyb" path="res://scenes/doll.tscn" id="2_doll"]
+[ext_resource type="PackedScene" uid="uid://b6oi0yq7or55v" path="res://scenes/bead.tscn" id="3_bead"]
+[ext_resource type="PackedScene" uid="uid://b0uh76u3qbera" path="res://scenes/sofa.tscn" id="4_sofa"]
+[ext_resource type="PackedScene" uid="uid://27jc66c7bitb" path="res://scenes/small_table.tscn" id="5_stable"]
+[ext_resource type="PackedScene" uid="uid://cddejycycln44" path="res://scenes/chair_1.tscn" id="6_chair"]
+[ext_resource type="PackedScene" uid="uid://dfsgyx6la7el6" path="res://scenes/book_shelf.tscn" id="7_shelf"]
+[ext_resource type="PackedScene" uid="uid://b5jftt4unb7jp" path="res://scenes/table.tscn" id="8_table"]
+[ext_resource type="PackedScene" uid="uid://cyv5ieh3shg6" path="res://scenes/rack.tscn" id="9_rack"]
+[ext_resource type="PackedScene" uid="uid://87oknh6oda4o" path="res://scenes/key.tscn" id="10_key"]
+[ext_resource type="PackedScene" uid="uid://cupr734t7721i" path="res://scenes/door.tscn" id="11_door"]
+[ext_resource type="PackedScene" uid="uid://cnevdf2sowdk8" path="res://scenes/lamp.tscn" id="12_lamp"]
+[ext_resource type="PackedScene" uid="uid://dfiel7pg83k4y" path="res://scenes/canvas_layer_ui.tscn" id="13_eb"]
+[ext_resource type="Script" uid="uid://c6qvq7h6tyow1" path="res://scripts/point_light_2d.gd" id="14_plight"]
+[ext_resource type="Script" uid="uid://d2wqur5suk35i" path="res://scripts/human_camera.gd" id="15_cam"]
+[ext_resource type="Script" uid="uid://b7vs4jxlnpes4" path="res://scripts/restart_button.gd" id="16_restart"]
+[ext_resource type="Script" path="res://scripts/window_draft.gd" id="17_draft"]
+[ext_resource type="Texture2D" uid="uid://tele3g5oomxv" path="res://sprites/Floor.png" id="18_floor"]
+[ext_resource type="Texture2D" uid="uid://bolbnyyx7ulgm" path="res://sprites/wall.png" id="19_wall"]
+[ext_resource type="FontFile" uid="uid://b6206lwyrp4v1" path="res://font/Peaberry_Pixel_Font/Peaberry_Pixel_Font/Peaberry Regular Spacing/Peaberry-Bold.woff" id="20_fbold"]
+[ext_resource type="FontFile" uid="uid://bytyfoantv1eg" path="res://font/Peaberry_Pixel_Font/Peaberry_Pixel_Font/Peaberry Monospace/PeaberryMono.ttf" id="21_fmono"]
+
+[sub_resource type="RectangleShape2D" id="Rect_TopBottom"]
+size = Vector2(404, 16)
+
+[sub_resource type="OccluderPolygon2D" id="Occ_TopBottom"]
+polygon = PackedVector2Array(-202, -8, 202, -8, 202, 8, -202, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_Side"]
+size = Vector2(16, 236)
+
+[sub_resource type="OccluderPolygon2D" id="Occ_Side"]
+polygon = PackedVector2Array(-8, -118, 8, -118, 8, 118, -8, 118)
+
+[sub_resource type="RectangleShape2D" id="Rect_DivTop"]
+size = Vector2(14, 120)
+
+[sub_resource type="OccluderPolygon2D" id="Occ_DivTop"]
+polygon = PackedVector2Array(-7, -60, 7, -60, 7, 60, -7, 60)
+
+[sub_resource type="RectangleShape2D" id="Rect_DivBot"]
+size = Vector2(14, 68)
+
+[sub_resource type="OccluderPolygon2D" id="Occ_DivBot"]
+polygon = PackedVector2Array(-7, -34, 7, -34, 7, 34, -7, 34)
+
+[sub_resource type="Gradient" id="Grad_Torch"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradTex_Torch"]
+gradient = SubResource("Grad_Torch")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+level_id = 2
+custom_intro_messages = Array[String](["Up in the attic... brrr, it's freezing up here!", "Those cracked windows are blowing cold drafts—let's block them and find the beads!"])
+
+[node name="FloorSprite" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(-20, -10)
+texture = ExtResource("18_floor")
+region_enabled = true
+region_rect = Rect2(0, 0, 380, 220)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="NorthWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(-20, -124)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/NorthWall"]
+texture_repeat = 2
+texture = ExtResource("19_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 404, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/NorthWall"]
+shape = SubResource("Rect_TopBottom")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/NorthWall"]
+occluder = SubResource("Occ_TopBottom")
+
+[node name="SouthWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(-20, 104)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/SouthWall"]
+texture_repeat = 2
+texture = ExtResource("19_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 404, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/SouthWall"]
+shape = SubResource("Rect_TopBottom")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/SouthWall"]
+occluder = SubResource("Occ_TopBottom")
+
+[node name="WestWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(-214, -10)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/WestWall"]
+texture_repeat = 2
+texture = ExtResource("19_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 236)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestWall"]
+shape = SubResource("Rect_Side")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/WestWall"]
+occluder = SubResource("Occ_Side")
+
+[node name="EastWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(174, -10)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/EastWall"]
+texture_repeat = 2
+texture = ExtResource("19_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 236)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/EastWall"]
+shape = SubResource("Rect_Side")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/EastWall"]
+occluder = SubResource("Occ_Side")
+
+[node name="WestDivTop" type="StaticBody2D" parent="Walls"]
+position = Vector2(-60, -56)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/WestDivTop"]
+texture_repeat = 2
+texture = ExtResource("19_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestDivTop"]
+shape = SubResource("Rect_DivTop")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/WestDivTop"]
+occluder = SubResource("Occ_DivTop")
+
+[node name="WestDivBot" type="StaticBody2D" parent="Walls"]
+position = Vector2(-60, 70)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/WestDivBot"]
+texture_repeat = 2
+texture = ExtResource("19_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 68)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestDivBot"]
+shape = SubResource("Rect_DivBot")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/WestDivBot"]
+occluder = SubResource("Occ_DivBot")
+
+[node name="EastDivTop" type="StaticBody2D" parent="Walls"]
+position = Vector2(60, -56)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/EastDivTop"]
+texture_repeat = 2
+texture = ExtResource("19_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/EastDivTop"]
+shape = SubResource("Rect_DivTop")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/EastDivTop"]
+occluder = SubResource("Occ_DivTop")
+
+[node name="EastDivBot" type="StaticBody2D" parent="Walls"]
+position = Vector2(60, 70)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/EastDivBot"]
+texture_repeat = 2
+texture = ExtResource("19_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 68)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/EastDivBot"]
+shape = SubResource("Rect_DivBot")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/EastDivBot"]
+occluder = SubResource("Occ_DivBot")
+
+[node name="WestWindowDraft" type="Node2D" parent="."]
+position = Vector2(-130, -112)
+script = ExtResource("17_draft")
+draft_direction = Vector2(0, 1)
+draft_length = 140.0
+draft_width = 40.0
+drain_multiplier = 3.0
+
+[node name="EastWindowDraft" type="Node2D" parent="."]
+position = Vector2(162, -45)
+script = ExtResource("17_draft")
+draft_direction = Vector2(-1, 0)
+draft_length = 100.0
+draft_width = 38.0
+drain_multiplier = 3.0
+
+[node name="lamp" parent="." instance=ExtResource("12_lamp")]
+position = Vector2(0, -70)
+
+[node name="EnergyBar" parent="." instance=ExtResource("13_eb")]
+offset = Vector2(1000, 10)
+transform = Transform2D(1, 0, 0, 1, 1000, 10)
+
+[node name="Doll" parent="." instance=ExtResource("2_doll")]
+position = Vector2(0, 30)
+scale = Vector2(1.5, 1.5)
+
+[node name="DollLight2D" type="PointLight2D" parent="Doll"]
+scale = Vector2(0.6666667, 0.6666667)
+shadow_enabled = true
+texture = SubResource("GradTex_Torch")
+texture_scale = 3.0
+script = ExtResource("14_plight")
+
+[node name="DollHouse" type="Node2D" parent="."]
+
+[node name="AtticKey" parent="DollHouse" instance=ExtResource("10_key")]
+position = Vector2(-175, 55)
+key_id = "attic"
+
+[node name="EastDoor" parent="DollHouse" instance=ExtResource("11_door")]
+z_index = -1
+position = Vector2(60, 20)
+scale = Vector2(0.83, 1)
+required_key_id = "attic"
+
+[node name="Beads" type="Node2D" parent="DollHouse"]
+
+[node name="Bead1" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(-30, 75.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Bead2" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(43, -29.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Bead3" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(-165, -59.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Bead4" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(-105, 77.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Bead5" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(135, -76.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Bead6" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(140, 70.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Bead7" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(100, -39.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="SmallTable" parent="DollHouse" instance=ExtResource("5_stable")]
+position = Vector2(-24, 52)
+scale = Vector2(1.8, 1.8)
+
+[node name="Chair1" parent="DollHouse" instance=ExtResource("6_chair")]
+position = Vector2(26, -15)
+
+[node name="BookShelf" parent="DollHouse" instance=ExtResource("7_shelf")]
+position = Vector2(-92, -65)
+scale = Vector2(0.85, 0.85)
+
+[node name="Sofa" parent="DollHouse" instance=ExtResource("4_sofa")]
+position = Vector2(-165, -15)
+scale = Vector2(1.7, 1.7)
+
+[node name="Table" parent="DollHouse" instance=ExtResource("8_table")]
+position = Vector2(108, 40)
+scale = Vector2(0.85, 0.85)
+
+[node name="Rack" parent="DollHouse" instance=ExtResource("9_rack")]
+position = Vector2(115, -80)
+scale = Vector2(0.15, 0.15)
+
+[node name="HumanCamera" type="Camera2D" parent="."]
+position = Vector2(0, 30)
+zoom = Vector2(5.5, 5.5)
+limit_left = -222
+limit_top = -132
+limit_right = 182
+limit_bottom = 112
+limit_smoothed = true
+script = ExtResource("15_cam")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="BeadCounter" type="Label" parent="CanvasLayer"]
+unique_name_in_owner = true
+offset_right = 89.0
+offset_bottom = 23.0
+scale = Vector2(3, 3)
+text = "Beads: 0 / 7"
+
+[node name="WinLayer" type="Control" parent="CanvasLayer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/WinLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9647059, 0.90588236, 0.84705883, 0.8)
+
+[node name="TitleText" type="Label" parent="CanvasLayer/WinLayer"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -192.5
+offset_top = 135.0
+offset_right = 192.5
+offset_bottom = 202.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.3529412, 0.24313726, 0.16862746, 1)
+theme_override_fonts/font = ExtResource("20_fbold")
+theme_override_font_sizes/font_size = 48
+text = "Congratulations!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MessageText" type="Label" parent="CanvasLayer/WinLayer"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -55.0
+offset_right = 280.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.41960785, 0.35686275, 0.29411766, 1)
+theme_override_fonts/font = ExtResource("21_fmono")
+theme_override_font_sizes/font_size = 22
+text = "You found all the beads and rebuilt the necklace!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/WinLayer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4418403
+anchor_top = 0.9351852
+anchor_right = 0.5581597
+anchor_bottom = 1.0
+offset_top = -206.0
+offset_bottom = -206.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_fmono")
+theme_override_font_sizes/font_size = 24
+text = "Play Again!"
+script = ExtResource("16_restart")
+
+[node name="FailLayer" type="Control" parent="CanvasLayer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/FailLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9647059, 0.90588236, 0.84705883, 0.8)
+
+[node name="TitleText" type="Label" parent="CanvasLayer/FailLayer"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -192.5
+offset_top = 200.0
+offset_right = 192.5
+offset_bottom = 267.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.3529412, 0.24313726, 0.16862746, 1)
+theme_override_fonts/font = ExtResource("20_fbold")
+theme_override_font_sizes/font_size = 48
+text = "The Light Went Out!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MessageText" type="Label" parent="CanvasLayer/FailLayer"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = -66.5
+offset_right = 185.0
+offset_bottom = 66.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.41960785, 0.35686275, 0.29411766, 1)
+theme_override_fonts/font = ExtResource("21_fmono")
+theme_override_font_sizes/font_size = 22
+text = "The torch went out before the necklace was finished. The Doll is lost in the dark, and the Human can no longer see the way."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/FailLayer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4418403
+anchor_top = 0.9351852
+anchor_right = 0.5581597
+anchor_bottom = 1.0
+offset_top = -206.0
+offset_bottom = -206.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("21_fmono")
+theme_override_font_sizes/font_size = 24
+text = "Retry!"
+script = ExtResource("16_restart")
+
+[node name="SubtitleLabel" type="RichTextLabel" parent="CanvasLayer"]
+offset_left = 311.0
+offset_top = 642.0
+offset_right = 929.0
+offset_bottom = 701.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/italics_font_size = 22
+bbcode_enabled = true
+horizontal_alignment = 1
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.11, 0.11, 0.12, 1)
+
+[node name="IntroTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="pressed" from="CanvasLayer/WinLayer/Button" to="CanvasLayer/WinLayer/Button" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/FailLayer/Button" to="CanvasLayer/FailLayer/Button" method="_on_pressed"]
+[connection signal="timeout" from="IntroTimer" to="." method="_on_intro_timer_timeout"]
