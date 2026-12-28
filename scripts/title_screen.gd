@@ -318,8 +318,8 @@ func _make_modal_card(title_text: String, width: float, show_gable: bool) -> Dic
 	panel.custom_minimum_size = Vector2(width, 0)
 	panel.offset_left = -width * 0.5
 	panel.offset_right = width * 0.5
-	panel.offset_top = -185
-	panel.offset_bottom = 185
+	panel.offset_top = -225
+	panel.offset_bottom = 225
 	var card_style := StyleBoxFlat.new()
 	card_style.bg_color = Color(0.15, 0.10, 0.18, 0.97)
 	card_style.border_color = Color(1.0, 0.78, 0.84, 0.9)
@@ -379,7 +379,17 @@ func _make_modal_card(title_text: String, width: float, show_gable: bool) -> Dic
 func _build_levels_modal() -> void:
 	var modal: Dictionary = _make_modal_card("Dollhouse Map", 540.0, true)
 	levels_overlay = modal["overlay"]
-	var vbox: VBoxContainer = modal["vbox"]
+	var outer_vbox: VBoxContainer = modal["vbox"]
+
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(0.0, 340.0)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	outer_vbox.add_child(scroll)
+
+	var vbox := VBoxContainer.new()
+	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vbox.add_theme_constant_override("separation", 10)
+	scroll.add_child(vbox)
 
 	var icon_script: Script = load("res://scripts/ui_icon.gd")
 	for level_def in GameState.LEVELS:

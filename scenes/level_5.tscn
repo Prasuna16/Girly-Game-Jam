@@ -1,0 +1,400 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://civionngj7oyb" path="res://scenes/doll.tscn" id="2_doll"]
+[ext_resource type="PackedScene" uid="uid://b6oi0yq7or55v" path="res://scenes/bead.tscn" id="3_bead"]
+[ext_resource type="PackedScene" uid="uid://b0uh76u3qbera" path="res://scenes/sofa.tscn" id="4_sofa"]
+[ext_resource type="PackedScene" uid="uid://27jc66c7bitb" path="res://scenes/small_table.tscn" id="5_stable"]
+[ext_resource type="PackedScene" uid="uid://cddejycycln44" path="res://scenes/chair_1.tscn" id="6_chair"]
+[ext_resource type="PackedScene" uid="uid://dfsgyx6la7el6" path="res://scenes/book_shelf.tscn" id="7_shelf"]
+[ext_resource type="PackedScene" uid="uid://b5jftt4unb7jp" path="res://scenes/table.tscn" id="8_table"]
+[ext_resource type="PackedScene" uid="uid://cyv5ieh3shg6" path="res://scenes/rack.tscn" id="9_rack"]
+[ext_resource type="PackedScene" uid="uid://cupr734t7721i" path="res://scenes/door.tscn" id="11_door"]
+[ext_resource type="PackedScene" uid="uid://cnevdf2sowdk8" path="res://scenes/lamp.tscn" id="12_lamp"]
+[ext_resource type="PackedScene" uid="uid://dfiel7pg83k4y" path="res://scenes/canvas_layer_ui.tscn" id="13_eb"]
+[ext_resource type="Script" uid="uid://c6qvq7h6tyow1" path="res://scripts/point_light_2d.gd" id="14_plight"]
+[ext_resource type="Script" uid="uid://d2wqur5suk35i" path="res://scripts/human_camera.gd" id="15_cam"]
+[ext_resource type="Script" path="res://scripts/window_draft.gd" id="17_draft"]
+[ext_resource type="Script" path="res://scripts/floor_switch.gd" id="18_switch"]
+[ext_resource type="Script" path="res://scripts/sleeping_cat.gd" id="19_cat"]
+[ext_resource type="Texture2D" uid="uid://tele3g5oomxv" path="res://sprites/Floor.png" id="20_floor"]
+[ext_resource type="Texture2D" uid="uid://bolbnyyx7ulgm" path="res://sprites/wall.png" id="21_wall"]
+[ext_resource type="Texture2D" uid="uid://b4sjx8cjbnhgk" path="res://sprites/wall_horizon.png" id="22_wallh"]
+
+[sub_resource type="RectangleShape2D" id="Rect_TopBottom"]
+size = Vector2(404, 16)
+
+[sub_resource type="OccluderPolygon2D" id="Occ_TopBottom"]
+polygon = PackedVector2Array(-202, -8, 202, -8, 202, 8, -202, 8)
+
+[sub_resource type="RectangleShape2D" id="Rect_Side"]
+size = Vector2(16, 236)
+
+[sub_resource type="OccluderPolygon2D" id="Occ_Side"]
+polygon = PackedVector2Array(-8, -118, 8, -118, 8, 118, -8, 118)
+
+[sub_resource type="RectangleShape2D" id="Rect_DivTop"]
+size = Vector2(14, 120)
+
+[sub_resource type="OccluderPolygon2D" id="Occ_DivTop"]
+polygon = PackedVector2Array(-7, -60, 7, -60, 7, 60, -7, 60)
+
+[sub_resource type="RectangleShape2D" id="Rect_DivBot"]
+size = Vector2(14, 68)
+
+[sub_resource type="OccluderPolygon2D" id="Occ_DivBot"]
+polygon = PackedVector2Array(-7, -34, 7, -34, 7, 34, -7, 34)
+
+[sub_resource type="Gradient" id="Grad_Torch"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradTex_Torch"]
+gradient = SubResource("Grad_Torch")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+level_id = 5
+custom_intro_messages = Array[String](["The grand conservatory—the final beads are in here!", "Drafts, a floor switch, and that curious cat... we can do this together!"])
+torch_drain_rate = 1.05
+level_lamp_energy = 80.0
+
+[node name="FloorSprite" type="Sprite2D" parent="."]
+z_index = -10
+texture_repeat = 2
+position = Vector2(-20, -10)
+texture = ExtResource("20_floor")
+region_enabled = true
+region_rect = Rect2(0, 0, 380, 220)
+
+[node name="Walls" type="Node2D" parent="."]
+z_index = 2
+
+[node name="NorthWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(-20, -124)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/NorthWall"]
+texture_repeat = 2
+texture = ExtResource("22_wallh")
+region_enabled = true
+region_rect = Rect2(0, 0, 404, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/NorthWall"]
+shape = SubResource("Rect_TopBottom")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/NorthWall"]
+occluder = SubResource("Occ_TopBottom")
+
+[node name="SouthWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(-20, 104)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/SouthWall"]
+texture_repeat = 2
+texture = ExtResource("22_wallh")
+region_enabled = true
+region_rect = Rect2(0, 0, 404, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/SouthWall"]
+shape = SubResource("Rect_TopBottom")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/SouthWall"]
+occluder = SubResource("Occ_TopBottom")
+
+[node name="WestWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(-214, -10)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/WestWall"]
+texture_repeat = 2
+texture = ExtResource("21_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 236)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestWall"]
+shape = SubResource("Rect_Side")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/WestWall"]
+occluder = SubResource("Occ_Side")
+
+[node name="EastWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(174, -10)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/EastWall"]
+texture_repeat = 2
+texture = ExtResource("21_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 236)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/EastWall"]
+shape = SubResource("Rect_Side")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/EastWall"]
+occluder = SubResource("Occ_Side")
+
+[node name="WestDivTop" type="StaticBody2D" parent="Walls"]
+position = Vector2(-60, -56)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/WestDivTop"]
+texture_repeat = 2
+texture = ExtResource("21_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestDivTop"]
+shape = SubResource("Rect_DivTop")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/WestDivTop"]
+occluder = SubResource("Occ_DivTop")
+
+[node name="WestDivBot" type="StaticBody2D" parent="Walls"]
+position = Vector2(-60, 70)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/WestDivBot"]
+texture_repeat = 2
+texture = ExtResource("21_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 68)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestDivBot"]
+shape = SubResource("Rect_DivBot")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/WestDivBot"]
+occluder = SubResource("Occ_DivBot")
+
+[node name="EastDivTop" type="StaticBody2D" parent="Walls"]
+position = Vector2(60, -56)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/EastDivTop"]
+texture_repeat = 2
+texture = ExtResource("21_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/EastDivTop"]
+shape = SubResource("Rect_DivTop")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/EastDivTop"]
+occluder = SubResource("Occ_DivTop")
+
+[node name="EastDivBot" type="StaticBody2D" parent="Walls"]
+position = Vector2(60, 70)
+collision_layer = 5
+collision_mask = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/EastDivBot"]
+texture_repeat = 2
+texture = ExtResource("21_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 68)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/EastDivBot"]
+shape = SubResource("Rect_DivBot")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Walls/EastDivBot"]
+occluder = SubResource("Occ_DivBot")
+
+[node name="WestWindowDraft" type="Node2D" parent="."]
+position = Vector2(-130, -116)
+script = ExtResource("17_draft")
+draft_direction = Vector2(0, 1)
+draft_length = 140.0
+draft_width = 40.0
+drain_multiplier = 3.0
+
+[node name="EastWindowDraft" type="Node2D" parent="."]
+position = Vector2(166, -45)
+script = ExtResource("17_draft")
+draft_direction = Vector2(-1, 0)
+draft_length = 100.0
+draft_width = 38.0
+drain_multiplier = 3.0
+
+[node name="SleepingCat" type="Node2D" parent="."]
+position = Vector2(0, -10)
+script = ExtResource("19_cat")
+hearing_radius = 175.0
+noise_threshold = 75.0
+
+[node name="lamp" parent="." instance=ExtResource("12_lamp")]
+position = Vector2(0, -84)
+
+[node name="EnergyBar" parent="." instance=ExtResource("13_eb")]
+offset = Vector2(1000, 10)
+transform = Transform2D(1, 0, 0, 1, 1000, 10)
+
+[node name="Doll" parent="." instance=ExtResource("2_doll")]
+position = Vector2(0, 64)
+scale = Vector2(1.5, 1.5)
+
+[node name="DollLight2D" type="PointLight2D" parent="Doll"]
+scale = Vector2(0.6666667, 0.6666667)
+shadow_enabled = true
+texture = SubResource("GradTex_Torch")
+texture_scale = 3.0
+script = ExtResource("14_plight")
+
+[node name="DollHouse" type="Node2D" parent="."]
+
+[node name="EastDoor" parent="DollHouse" instance=ExtResource("11_door")]
+z_index = 1
+position = Vector2(60, 20)
+scale = Vector2(0.83, 1)
+switch_controlled = true
+
+[node name="EastSwitch" type="Area2D" parent="DollHouse"]
+position = Vector2(28, 42)
+script = ExtResource("18_switch")
+target_door_path = NodePath("../EastDoor")
+
+[node name="Beads" type="Node2D" parent="DollHouse"]
+
+[node name="Bead1" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(-34, -64.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Bead2" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(38, -42.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Bead3" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(-170, -68.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Bead4" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(-102, 77.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Bead5" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(-178, 60.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Bead6" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(-178, -2.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Bead7" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(138, -76.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Bead8" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(138, 72.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Bead9" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
+position = Vector2(102, -39.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="BookShelf" parent="DollHouse" instance=ExtResource("7_shelf")]
+position = Vector2(-94, -62)
+scale = Vector2(0.85, 0.85)
+
+[node name="Sofa" parent="DollHouse" instance=ExtResource("4_sofa")]
+position = Vector2(-162, -10)
+scale = Vector2(1.7, 1.7)
+
+[node name="Chair1" parent="DollHouse" instance=ExtResource("6_chair")]
+position = Vector2(-24, 34)
+
+[node name="SmallTable" parent="DollHouse" instance=ExtResource("5_stable")]
+position = Vector2(28, -20)
+scale = Vector2(1.7, 1.7)
+
+[node name="Table" parent="DollHouse" instance=ExtResource("8_table")]
+position = Vector2(114, 38)
+scale = Vector2(0.85, 0.85)
+
+[node name="Rack" parent="DollHouse" instance=ExtResource("9_rack")]
+position = Vector2(120, -80)
+scale = Vector2(0.15, 0.15)
+
+[node name="HumanCamera" type="Camera2D" parent="."]
+position = Vector2(0, 64)
+zoom = Vector2(5.5, 5.5)
+limit_left = -222
+limit_top = -132
+limit_right = 182
+limit_bottom = 112
+limit_smoothed = true
+script = ExtResource("15_cam")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="BeadCounter" type="Label" parent="CanvasLayer"]
+unique_name_in_owner = true
+offset_right = 89.0
+offset_bottom = 23.0
+scale = Vector2(3, 3)
+text = "Beads: 0 / 9"
+
+[node name="WinLayer" type="Control" parent="CanvasLayer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/WinLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9647059, 0.90588236, 0.84705883, 0.8)
+
+[node name="FailLayer" type="Control" parent="CanvasLayer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/FailLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9647059, 0.90588236, 0.84705883, 0.8)
+
+[node name="SubtitleLabel" type="RichTextLabel" parent="CanvasLayer"]
+offset_left = 311.0
+offset_top = 642.0
+offset_right = 929.0
+offset_bottom = 701.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/italics_font_size = 22
+bbcode_enabled = true
+horizontal_alignment = 1
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.14, 0.13, 0.16, 1)
+
+[node name="IntroTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="IntroTimer" to="." method="_on_intro_timer_timeout"]

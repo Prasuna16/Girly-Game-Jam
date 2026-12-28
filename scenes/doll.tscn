@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 		return
 	elapsed_time += delta
 	if torch_life > 0 and not torch_charging:
-		var effective_drain: float = drain_speed * (1.0 if GameState.doll_mode else 1.5) * GameState.draft_drain_multiplier
+		var effective_drain: float = drain_speed * (1.0 if GameState.doll_mode else 1.5) * GameState.draft_drain_multiplier * GameState.cat_drain_multiplier
 		torch_life -= effective_drain * delta
 		torch_life = max(torch_life, 0)
 		torch_changed.emit(torch_life)
@@ -198,102 +198,22 @@ func show_win():
 	for lamp in get_tree().get_nodes_in_group(\"lamps\"):
 		lamp_energy += lamp.available_energy
 		lamp_max += lamp.max_lamp_energy
-	var total_left = torch_life + lamp_energy
-	var total_max = 100.0 + lamp_max
-	var ratio = total_left / total_max if total_max > 0.0 else 0.0
-	var stars := 1
+	var total_left: float = torch_life + lamp_energy
+	var total_max: float = 100.0 + lamp_max
+	var ratio: float = total_left / total_max if total_max > 0.0 else 0.0
+	var stars: int = 1
 	if ratio >= 0.50:
 		stars = 3
 	elif ratio >= 0.25:
 		stars = 2
-	var mins = int(elapsed_time) / 60
-	var secs = int(elapsed_time) % 60
-	var lamp_pct = int(round((lamp_energy / lamp_max) * 100.0)) if lamp_max > 0.0 else 0
-
-	var title = win_layer.get_node_or_null(\"TitleText\")
-	if title:
-		title.offset_top = 135
-		title.offset_bottom = 202
-
-	var stars_node = win_layer.get_node_or_null(\"WinStars\")
-	if not stars_node:
-		var stars_script = load(\"res://scripts/win_stars.gd\")
-		if stars_script:
-			stars_node = stars_script.new()
-			stars_node.name = \"WinStars\"
-			stars_node.set_anchors_preset(Control.PRESET_TOP_WIDE)
-			stars_node.anchor_left = 0.5
-			stars_node.anchor_right = 0.5
-			stars_node.offset_left = -130
-			stars_node.offset_right = 130
-			stars_node.offset_top = 215
-			stars_node.offset_bottom = 290
-			stars_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			win_layer.add_child(stars_node)
-
-	var msg = win_layer.get_node_or_null(\"MessageText\")
-	if msg:
-		msg.offset_left = -280
-		msg.offset_right = 280
-		msg.offset_top = -55
-		msg.offset_bottom = 0
-		msg.text = \"You found all the beads and rebuilt the necklace!\"
-
-	var stats = win_layer.get_node_or_null(\"StatsText\")
-	if not stats:
-		stats = Label.new()
-		stats.name = \"StatsText\"
-		stats.set_anchors_preset(Control.PRESET_CENTER)
-		stats.offset_left = -280
-		stats.offset_right = 280
-		stats.offset_top = 8
-		stats.offset_bottom = 52
-		stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		stats.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		if msg:
-			var font = msg.get_theme_font(\"font\")
-			if font:
-				stats.add_theme_font_override(\"font\", font)
-			stats.add_theme_color_override(\"font_color\", msg.get_theme_color(\"font_color\"))
-		stats.add_theme_font_size_override(\"font_size\", 20)
-		win_layer.add_child(stats)
-	stats.text = \"Time: %02d:%02d   |   Torch: %d%%   |   Lamp: %d%%\" % [mins, secs, int(round(torch_life)), lamp_pct]
-
-	win_layer.visible = true
+	var lamp_pct: int = int(round((lamp_energy / lamp_max) * 100.0)) if lamp_max > 0.0 else 0
 	GameState.complete_level(GameState.current_level, stars)
-	if GameState.has_next_level():
-		var replay_btn: Button = win_layer.get_node_or_null(\"Button\")
-		var next_btn: Button = win_layer.get_node_or_null(\"NextLevelButton\")
-		if replay_btn:
-			replay_btn.anchor_left = 0.5
-			replay_btn.anchor_right = 0.5
-			replay_btn.offset_left = -205
-			replay_btn.offset_right = -15
-			replay_btn.offset_top = -206
-			replay_btn.offset_bottom = -158
-		if not next_btn:
-			next_btn = Button.new()
-			next_btn.name = \"NextLevelButton\"
-			next_btn.text = \"Next Level\"
-			next_btn.anchor_left = 0.5
-			next_btn.anchor_right = 0.5
-			next_btn.anchor_top = 1.0
-			next_btn.anchor_bottom = 1.0
-			next_btn.offset_left = 15
-			next_btn.offset_right = 205
-			next_btn.offset_top = -206
-			next_btn.offset_bottom = -158
-			if replay_btn:
-				var btn_font: Font = replay_btn.get_theme_font(\"font\")
-				if btn_font:
-					next_btn.add_theme_font_override(\"font\", btn_font)
-				next_btn.add_theme_font_size_override(\"font_size\", replay_btn.get_theme_font_size(\"font_size\"))
-				next_btn.add_theme_color_override(\"font_color\", Color(1.0, 0.96, 0.85, 1.0))
-			next_btn.pressed.connect(GameState.load_next_level)
-			win_layer.add_child(next_btn)
-		next_btn.visible = true
-	if stars_node and stars_node.has_method(\"animate_stars\"):
-		stars_node.animate_stars(stars)
+	var end_ui: Node = get_parent().get_node_or_null(\"EndScreenUI\")
+	if end_ui and end_ui.has_method(\"show_win\"):
+		win_layer.visible = false
+		end_ui.show_win(stars, elapsed_time, int(round(torch_life)), lamp_pct)
+	else:
+		win_layer.visible = true
 	
 func show_failed_ui():
 	was_moving = false
@@ -301,7 +221,12 @@ func show_failed_ui():
 	anim_timer = 0.0
 	sprite.frame = facing_row * 4
 	GameState.play_sfx(\"res://audio/fail_sound.mp3\")
-	fail_layer.visible = true
+	var end_ui: Node = get_parent().get_node_or_null(\"EndScreenUI\")
+	if end_ui and end_ui.has_method(\"show_fail\"):
+		fail_layer.visible = false
+		end_ui.show_fail()
+	else:
+		fail_layer.visible = true
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u8vuu"]

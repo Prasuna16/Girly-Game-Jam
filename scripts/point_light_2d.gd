@@ -7,6 +7,8 @@ var raised_boost: float = 0.0
 @onready var doll = get_parent()
 
 func _ready() -> void:
+	range_item_cull_mask = 3 # Illuminate world (layer 1) and door visuals (layer 2)
+	shadow_item_cull_mask = 1 # Cast shadows on world only so doors aren't self-shadowed
 	# PointLight2D shadow_enabled breaks on iOS/iPadOS/mobile WebGL2 in Godot 4
 	if OS.has_feature("web_ios") or OS.has_feature("web_android") or OS.has_feature("ios") or OS.has_feature("android") or DisplayServer.is_touchscreen_available():
 		shadow_enabled = false

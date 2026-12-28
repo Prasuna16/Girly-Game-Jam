@@ -2,7 +2,10 @@ extends Node
 
 const LEVELS: Array[Dictionary] = [
 	{"id": 1, "name": "Ground Floor", "subtitle": "Find the scattered beads", "scene": "res://scenes/main.tscn"},
-	{"id": 2, "name": "The Attic", "subtitle": "Block the cold window drafts", "scene": "res://scenes/level_2.tscn"}
+	{"id": 2, "name": "The Attic", "subtitle": "Block the cold window drafts", "scene": "res://scenes/level_2.tscn"},
+	{"id": 3, "name": "The Playroom", "subtitle": "Weigh down floor switches", "scene": "res://scenes/level_3.tscn"},
+	{"id": 4, "name": "The Bedroom", "subtitle": "Outsmart the curious cat", "scene": "res://scenes/level_4.tscn"},
+	{"id": 5, "name": "The Conservatory", "subtitle": "Finale: Drafts, switches & cat", "scene": "res://scenes/level_5.tscn"}
 ]
 const PROGRESS_PATH: String = "user://progress.cfg"
 
@@ -10,6 +13,7 @@ var current_level: int = 1
 var unlocked_level: int = 1
 var level_stars: Dictionary = {}
 var draft_drain_multiplier: float = 1.0
+var cat_drain_multiplier: float = 1.0
 
 var doll_mode = true
 var bead_count = 0
@@ -31,6 +35,7 @@ signal request_bubble(text: String, sender_id: String)
 signal cancel_bubble(sender_id: String)
 signal settings_changed()
 signal mode_changed(is_doll_mode: bool)
+signal furniture_noise(world_pos: Vector2, speed: float)
 
 const SETTINGS_PATH := "user://settings.cfg"
 
@@ -152,3 +157,4 @@ func reset_game():
 	selected_drag_object = null
 	hints_remaining = 3
 	draft_drain_multiplier = 1.0
+	cat_drain_multiplier = 1.0

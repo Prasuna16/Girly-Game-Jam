@@ -16,6 +16,7 @@ size = Vector2(20, 34)
 script = ExtResource("1_uvdjg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1670163146]
+light_mask = 2
 position = Vector2(-5.684342e-14, 15.999998)
 scale = Vector2(0.75000006, 1.5238094)
 texture = ExtResource("1_hpvv5")
@@ -28,6 +29,7 @@ region_rect = Rect2(117, 43, 24, 21)
 shape = SubResource("RectangleShape2D_5f452")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=581255417]
+light_mask = 2
 offset_left = -1.0
 offset_top = -13.0
 offset_right = 1.0

@@ -1527,10 +1527,6 @@ position = Vector2(-14, -22)
 position = Vector2(-196, -86)
 key_id = "bedroom"
 
-[node name="KitchenKey" parent="DollHouse" unique_id=817931236 instance=ExtResource("25_fv21b")]
-position = Vector2(103, -1)
-key_id = "kitchen"
-
 [node name="Beads" type="Node2D" parent="DollHouse" unique_id=190394534]
 
 [node name="Bead" parent="DollHouse/Beads" unique_id=608549375 instance=ExtResource("2_0wfyh")]
@@ -1553,11 +1549,6 @@ position = Vector2(-106.99999, -42.999996)
 rotation = -1.43117
 scale = Vector2(0.49999997, 0.49999997)
 
-[node name="Bead5" parent="DollHouse/Beads" unique_id=422975784 instance=ExtResource("2_0wfyh")]
-position = Vector2(-113.99998, -42.999996)
-rotation = -1.43117
-scale = Vector2(0.49999997, 0.49999997)
-
 [node name="Bead6" parent="DollHouse/Beads" unique_id=1314351415 instance=ExtResource("2_0wfyh")]
 position = Vector2(-168, -65)
 rotation = -1.43117
@@ -1565,11 +1556,6 @@ scale = Vector2(0.4999999, 0.4999999)
 
 [node name="Bead7" parent="DollHouse/Beads" unique_id=897876944 instance=ExtResource("2_0wfyh")]
 position = Vector2(-75, 2.0000029)
-rotation = -1.43117
-scale = Vector2(0.4999999, 0.4999999)
-
-[node name="Bead8" parent="DollHouse/Beads" unique_id=2122997701 instance=ExtResource("2_0wfyh")]
-position = Vector2(110.000015, -39)
 rotation = -1.43117
 scale = Vector2(0.4999999, 0.4999999)
 
@@ -1653,12 +1639,6 @@ position = Vector2(-57.5, 54)
 scale = Vector2(0.83, 1)
 required_key_id = "bedroom"
 
-[node name="KitchenDoor" parent="DollHouse" unique_id=1084097182 instance=ExtResource("25_yq6so")]
-z_index = -1
-position = Vector2(-57.5, -74)
-scale = Vector2(0.83, 1)
-required_key_id = "kitchen"
-
 [node name="invisible_boundary" parent="." unique_id=2139068380 instance=ExtResource("19_gqmmt")]
 position = Vector2(-44, 100)
 
@@ -1690,7 +1670,7 @@ unique_name_in_owner = true
 offset_right = 89.0
 offset_bottom = 23.0
 scale = Vector2(3, 3)
-text = "Beads: 0 / 8"
+text = "Beads: 0 / 6"
 
 [node name="WinLayer" type="Control" parent="CanvasLayer" unique_id=62136290]
 unique_name_in_owner = true

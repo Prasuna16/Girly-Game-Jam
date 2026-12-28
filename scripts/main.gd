@@ -6,6 +6,8 @@ extends Node2D
 
 @export var level_id: int = 1
 @export var custom_intro_messages: Array[String] = []
+@export var torch_drain_rate: float = 0.85
+@export var level_lamp_energy: float = 100.0
 
 # Camera Settings
 var follow_speed = 0.05 
@@ -72,6 +74,7 @@ func set_doll_mode(enabled: bool):
 
 func _ready():
 	GameState.current_level = level_id
+	doll.drain_speed = torch_drain_rate
 	if custom_intro_messages.size() > 0:
 		intro_messages = custom_intro_messages.duplicate()
 	# Snap camera zoom and position immediately on frame 1 (no Human-mode flash)
@@ -80,9 +83,11 @@ func _ready():
 	cam.reset_smoothing()
 
 	_start_ambient_hum()
+	_setup_human_hand()
 	_setup_mobile_controls()
 	_setup_settings_menu()
 	_setup_hint_system()
+	_setup_end_screen_ui()
 	GameState.settings_changed.connect(_on_settings_changed)
 
 	# Let the player move and interact immediately
@@ -102,6 +107,10 @@ func _sync_level_beads():
 	var counter: Label = get_node_or_null("CanvasLayer/BeadCounter")
 	if counter:
 		counter.text = "Beads: %d / %d" % [GameState.bead_count, GameState.total_beads]
+	for lamp in get_tree().get_nodes_in_group("lamps"):
+		if is_instance_valid(lamp):
+			lamp.max_lamp_energy = level_lamp_energy
+			lamp.available_energy = level_lamp_energy
 
 func _physics_process(_delta):
 	# Run the Camera Logic
@@ -147,6 +156,18 @@ func _setup_hint_system():
 		var hints = hint_script.new()
 		hints.main_ref = self
 		add_child(hints)
+
+func _setup_end_screen_ui():
+	var end_script: Script = load("res://scripts/end_screen_ui.gd")
+	if end_script:
+		var ui: CanvasLayer = end_script.new()
+		ui.name = "EndScreenUI"
+		add_child(ui)
+
+func _setup_human_hand():
+	var hand_script: Script = load("res://scripts/human_hand.gd")
+	if hand_script:
+		add_child(hand_script.new())
 
 func _setup_mobile_controls():
 	var controls_script = load("res://scripts/mobile_controls.gd")

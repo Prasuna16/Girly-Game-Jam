@@ -34,6 +34,7 @@ shape = SubResource("RectangleShape2D_72t4t")
 [node name="LampLight2D" type="PointLight2D" parent="." unique_id=402987131]
 position = Vector2(-1.1920929e-07, -6)
 scale = Vector2(0.12500001, 0.125)
+range_item_cull_mask = 3
 shadow_filter = 1
 texture = SubResource("GradientTexture2D_hxjgs")
 

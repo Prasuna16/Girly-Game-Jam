@@ -159,7 +159,7 @@ func has_line_of_sight(doll_pos: Vector2) -> bool:
 	var result: Dictionary = space_state.intersect_ray(query)
 	return result.is_empty()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if GameState.doll_mode:
 		if dragging:
 			_stop_drag()
@@ -183,6 +183,7 @@ func _process(_delta: float) -> void:
 			var zoom: Vector2 = cam.zoom if cam else Vector2.ONE
 			var motion: Vector2 = (screen_delta / zoom).limit_length(DRAG_SPEED)
 			move_and_collide(motion)
+			GameState.furniture_noise.emit(global_position, motion.length() / maxf(delta, 0.001))
 		return
 
 	var hovered_now: bool = is_mouse_over()

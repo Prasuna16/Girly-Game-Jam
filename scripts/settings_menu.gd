@@ -155,7 +155,7 @@ func _build_ui() -> void:
 	btn_row.add_child(restart_btn)
 
 	var title_btn := Button.new()
-	title_btn.text = "Title"
+	title_btn.text = "Home"
 	title_btn.custom_minimum_size = Vector2(105, 42)
 	title_btn.visible = not on_title_screen
 	title_btn.pressed.connect(_on_title)

@@ -14,7 +14,7 @@ config/name="The Scattered Beads"
 config/version="1.0.0"
 run/main_scene="uid://c6shtp7ietpql"
 config/features=PackedStringArray("4.6", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://icon.png"
 
 [autoload]
 
