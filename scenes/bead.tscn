@@ -6,84 +6,24 @@
 script/source = "extends Area2D
 
 @onready var sprite: Sprite2D = $Sprite2D
-var base_scale: Vector2 = Vector2.ONE
+var base_scale: Vector2
 var doll_ref: Node = null
-var glow_halo: Sprite2D = null
-var inner_glint: Sprite2D = null
-var phase_offset: float = 0.0
-
-static var glow_tex: GradientTexture2D = null
-
-static func _get_glow_tex() -> GradientTexture2D:
-	if glow_tex != null:
-		return glow_tex
-	var grad := Gradient.new()
-	grad.offsets = PackedFloat32Array([0.0, 0.38, 1.0])
-	grad.colors = PackedColorArray([
-		Color(1.0, 0.95, 1.0, 0.95),
-		Color(1.0, 0.72, 0.88, 0.45),
-		Color(1.0, 0.65, 0.85, 0.0)
-	])
-	var tex := GradientTexture2D.new()
-	tex.gradient = grad
-	tex.fill = GradientTexture2D.FILL_RADIAL
-	tex.fill_from = Vector2(0.5, 0.5)
-	tex.fill_to = Vector2(1.0, 0.5)
-	tex.width = 64
-	tex.height = 64
-	glow_tex = tex
-	return glow_tex
 
 func _ready() -> void:
 	add_to_group(\"beads\")
 	base_scale = sprite.scale
 	doll_ref = get_tree().root.find_child(\"Doll\", true, false)
-	phase_offset = randf() * TAU
-
-	var halo_mat := CanvasItemMaterial.new()
-	halo_mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	glow_halo = Sprite2D.new()
-	glow_halo.texture = _get_glow_tex()
-	glow_halo.position = sprite.position
-	glow_halo.z_index = -1
-	glow_halo.scale = Vector2(0.32, 0.32)
-	glow_halo.material = halo_mat
-	add_child(glow_halo)
-
-	var glint_mat := CanvasItemMaterial.new()
-	glint_mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	glint_mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
-	inner_glint = Sprite2D.new()
-	inner_glint.texture = _get_glow_tex()
-	inner_glint.position = sprite.position
-	inner_glint.z_index = 1
-	inner_glint.scale = Vector2(0.18, 0.18)
-	inner_glint.material = glint_mat
-	add_child(inner_glint)
 
 func _process(_delta: float) -> void:
-	var t: float = Time.get_ticks_msec() * 0.004 + phase_offset
-	var wave: float = (sin(t) + 1.0) * 0.5
-	var low_torch: bool = is_instance_valid(doll_ref) and doll_ref.torch_life < 35.0 and doll_ref.torch_life > 0.0
-	if low_torch:
-		var fast_pulse: float = (sin(Time.get_ticks_msec() * 0.008 + phase_offset) + 1.0) * 0.5
-		sprite.modulate = Color(1.15, 1.08, 1.15).lerp(Color(1.85, 1.45, 1.75), fast_pulse)
-		sprite.scale = base_scale * lerpf(1.02, 1.28, fast_pulse)
-		if glow_halo:
-			glow_halo.scale = Vector2.ONE * lerpf(0.34, 0.52, fast_pulse)
-			glow_halo.modulate = Color(1.0, 0.85, 0.95, lerpf(0.65, 1.0, fast_pulse))
-		if inner_glint:
-			inner_glint.scale = Vector2.ONE * lerpf(0.20, 0.32, fast_pulse)
-			inner_glint.modulate = Color(1.0, 0.88, 0.95, lerpf(0.45, 0.82, fast_pulse))
+	if not is_instance_valid(doll_ref):
+		return
+	if doll_ref.torch_life < 35.0 and doll_ref.torch_life > 0.0:
+		var pulse = (sin(Time.get_ticks_msec() * 0.008) + 1.0) * 0.5
+		sprite.modulate = Color(1.0, 1.0, 1.0).lerp(Color(1.8, 1.4, 1.7), pulse)
+		sprite.scale = base_scale * lerp(1.0, 1.25, pulse)
 	else:
-		sprite.modulate = Color(1.1, 1.05, 1.12).lerp(Color(1.35, 1.22, 1.35), wave)
-		sprite.scale = base_scale * lerpf(1.0, 1.08, wave)
-		if glow_halo:
-			glow_halo.scale = Vector2.ONE * lerpf(0.28, 0.38, wave)
-			glow_halo.modulate = Color(1.0, 0.85, 0.95, lerpf(0.55, 0.85, wave))
-		if inner_glint:
-			inner_glint.scale = Vector2.ONE * lerpf(0.14, 0.21, wave)
-			inner_glint.modulate = Color(1.0, 0.9, 0.96, lerpf(0.22, 0.40, wave))
+		sprite.modulate = Color(1.0, 1.0, 1.0)
+		sprite.scale = base_scale
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == \"Doll\":

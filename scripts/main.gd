@@ -6,8 +6,8 @@ extends Node2D
 
 # Camera Settings
 var follow_speed = 0.05 
-var human_zoom = Vector2(2.5, 2.5)
-var doll_zoom = Vector2(5.0, 5.0)
+var human_zoom = Vector2(3.5, 3.5)
+var doll_zoom = Vector2(5.5, 5.5)
 var shake_strength: float = 0.0
 var ambient_player: AudioStreamPlayer = null
 var zoom_tween: Tween = null
@@ -26,19 +26,15 @@ func show_next_intro_step():
 	
 	if intro_step < intro_messages.size():
 		GameState.request_bubble.emit(intro_messages[intro_step], "Doll")
-
-		if intro_step == 0:
-			flicker_torch_on()
 		intro_timer.start(3.8)
 		intro_step += 1
 	else:
-		begin_game()
+		GameState.cancel_bubble.emit("Doll")
 
 func _on_intro_timer_timeout():
 	show_next_intro_step()
 
 func begin_game():
-	if game_started: return
 	GameState.cancel_bubble.emit("Doll")
 	game_started = true
 	$Doll/DollLight2D.show()
@@ -47,8 +43,6 @@ func begin_game():
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_size"):
 		toggle_mode()
-	if not game_started and (event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed) or (event is InputEventScreenTouch and event.pressed)):
-		show_next_intro_step()
 
 func toggle_mode():
 	set_doll_mode(!GameState.doll_mode)
@@ -74,30 +68,25 @@ func set_doll_mode(enabled: bool):
 	GameState.mode_changed.emit(GameState.doll_mode)
 
 func _ready():
-	# Starting position
+	# Snap camera zoom and position immediately on frame 1 (no Human-mode flash)
 	cam.position = doll.global_position
+	cam.zoom = doll_zoom if GameState.doll_mode else human_zoom
+	cam.reset_smoothing()
+
 	_start_ambient_hum()
 	_setup_mobile_controls()
 	_setup_settings_menu()
 	_setup_hint_system()
 	GameState.settings_changed.connect(_on_settings_changed)
 
-	# 1. Start in the dark
-	# Make sure your UI (Torch Bar) is hidden initially
-	$EnergyBar.hide()
-	$Doll/DollLight2D.hide()
-	# 2. Prevent the doll from moving
-	game_started = false
-	
-	# 3. Start the story timer
-	await get_tree().create_timer(1.5).timeout
-	show_next_intro_step()
-	
-	# Optional: Sync camera zoom to the current game state immediately
-	if GameState.doll_mode:
-		cam.zoom = doll_zoom
-	else:
-		cam.zoom = human_zoom
+	# Let the player move and interact immediately
+	game_started = true
+	$EnergyBar.show()
+	$Doll/DollLight2D.show()
+	flicker_torch_on()
+
+	# Defer the first intro thought bubble so Doll._ready() is connected first
+	call_deferred("show_next_intro_step")
 
 func _physics_process(_delta):
 	# Run the Camera Logic

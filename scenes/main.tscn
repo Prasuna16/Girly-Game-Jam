@@ -1799,7 +1799,7 @@ grow_horizontal = 2
 theme_override_colors/font_color = Color(0.3529412, 0.24313726, 0.16862746, 1)
 theme_override_fonts/font = ExtResource("31_5q0nq")
 theme_override_font_sizes/font_size = 48
-text = "The Light Went Out! 😞"
+text = "The Light Went Out!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
