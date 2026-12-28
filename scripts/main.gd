@@ -79,6 +79,7 @@ func _ready():
 	_start_ambient_hum()
 	_setup_mobile_controls()
 	_setup_settings_menu()
+	_setup_hint_system()
 	GameState.settings_changed.connect(_on_settings_changed)
 
 	# 1. Start in the dark
@@ -135,6 +136,13 @@ func _setup_settings_menu():
 	var menu_script = load("res://scripts/settings_menu.gd")
 	if menu_script:
 		add_child(menu_script.new())
+
+func _setup_hint_system():
+	var hint_script = load("res://scripts/hint_system.gd")
+	if hint_script:
+		var hints = hint_script.new()
+		hints.main_ref = self
+		add_child(hints)
 
 func _setup_mobile_controls():
 	var controls_script = load("res://scripts/mobile_controls.gd")

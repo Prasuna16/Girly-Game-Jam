@@ -24,12 +24,10 @@ func _build_ui() -> void:
 	var gear_btn := Button.new()
 	gear_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	gear_btn.offset_left = -64
-	gear_btn.offset_top = 16
+	gear_btn.offset_top = 42
 	gear_btn.offset_right = -16
-	gear_btn.offset_bottom = 64
-	gear_btn.text = "⚙"
+	gear_btn.offset_bottom = 90
 	gear_btn.focus_mode = Control.FOCUS_NONE
-	gear_btn.add_theme_font_size_override("font_size", 24)
 	var gear_style := StyleBoxFlat.new()
 	gear_style.bg_color = Color(0.18, 0.13, 0.2, 0.8)
 	gear_style.border_color = Color(1.0, 0.75, 0.82, 0.75)
@@ -40,6 +38,13 @@ func _build_ui() -> void:
 	gear_btn.add_theme_stylebox_override("pressed", gear_style)
 	gear_btn.pressed.connect(toggle_menu)
 	root.add_child(gear_btn)
+
+	var icon_script: Script = load("res://scripts/ui_icon.gd")
+	if icon_script:
+		var gear_icon: Control = icon_script.new()
+		gear_icon.set_anchors_preset(Control.PRESET_FULL_RECT)
+		gear_icon.set_icon("gear", Color(1.0, 0.88, 0.92))
+		gear_btn.add_child(gear_icon)
 
 	# Dimmed Backdrop
 	overlay = ColorRect.new()

@@ -6,6 +6,7 @@ var total_beads = 8
 var collected_keys = []
 var touch_move_vector: Vector2 = Vector2.ZERO
 var active_drag_object: Node = null
+var hints_remaining: int = 3
 
 # User Settings
 var control_mode: String = "auto" # "auto", "keyboard", "touch"
@@ -92,3 +93,4 @@ func reset_game():
 	collected_keys = []
 	touch_move_vector = Vector2.ZERO
 	active_drag_object = null
+	hints_remaining = 3
