@@ -106,21 +106,27 @@ func _try_start_drag(on_self: bool) -> void:
 	if not light_node or not doll_node:
 		return
 
-	var distance: float = global_position.distance_to(doll_node.global_position)
-	var base_radius: float = light_node.texture.get_width() / 2.0
-	var current_reach: float = base_radius * light_node.texture_scale
+	var self_lit: bool = false
+	var lamp_area: Node = get_node_or_null("Area2D")
+	if lamp_area and "available_energy" in lamp_area and float(lamp_area.available_energy) > 0.0:
+		self_lit = true
 
-	if distance >= current_reach:
-		GameState.request_bubble.emit("Too dark to see this object clearly.", "human")
-		if not on_self:
-			deselect()
-		return
+	if not self_lit:
+		var distance: float = global_position.distance_to(doll_node.global_position)
+		var base_radius: float = light_node.texture.get_width() / 2.0
+		var current_reach: float = base_radius * light_node.texture_scale
 
-	if not has_line_of_sight(doll_node.global_position):
-		GameState.request_bubble.emit("A wall or door is blocking the sight!", "human")
-		if not on_self:
-			deselect()
-		return
+		if distance >= current_reach:
+			GameState.request_bubble.emit("Too dark to see this object clearly.", "human")
+			if not on_self:
+				deselect()
+			return
+
+		if not has_line_of_sight(doll_node.global_position):
+			GameState.request_bubble.emit("A wall or door is blocking the sight!", "human")
+			if not on_self:
+				deselect()
+			return
 
 	if on_self:
 		select()

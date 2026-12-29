@@ -50,7 +50,7 @@ func _process(delta: float) -> void:
 		if torch_life > 0:
 			if not hinted_drain and torch_life <= 75.0:
 				hinted_drain = true
-				GameState.request_bubble.emit(\"My torch is draining fast... I need a lamp to recharge!\", \"hint_drain\")
+				GameState.request_bubble.emit(\"My candle is fading fast... I need the candle stand to relight it!\", \"hint_drain\")
 			elif not hinted_low_torch and torch_life <= 30.0:
 				hinted_low_torch = true
 				GameState.request_bubble.emit(\"The light is fading... wait, I can see the beads glowing!\", \"hint_low\")
@@ -100,12 +100,64 @@ func play_doll_step():
 		var random_pitch = randf_range(0.8, 1.2)
 		GameState.play_sfx(\"res://audio/doll_step.mp3\", -6.0, random_pitch, 0.3)
 
+class HeldCandle extends Node2D:
+	var owner_doll: Node = null
+	var anim_time: float = 0.0
+
+	func _ready() -> void:
+		light_mask = 0
+		var mat := CanvasItemMaterial.new()
+		mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+		material = mat
+
+	func _process(delta: float) -> void:
+		anim_time += delta
+		if is_instance_valid(owner_doll):
+			var row: int = owner_doll.facing_row
+			var bob: float = sin(anim_time * 12.0) * 0.35 if owner_doll.was_moving else 0.0
+			match row:
+				1:
+					position = Vector2(-3.1, 3.3 + bob)
+					z_index = -1
+				2:
+					position = Vector2(1.3, 3.2 + bob)
+					z_index = 4
+				3:
+					position = Vector2(-1.3, 3.2 + bob)
+					z_index = 4
+				_:
+					position = Vector2(3.1, 3.6 + bob)
+					z_index = 4
+		queue_redraw()
+
+	func _draw() -> void:
+		if not is_instance_valid(owner_doll):
+			return
+		# Dainty miniature brass drip holder + cream wax taper
+		draw_rect(Rect2(-0.9, 0.1, 1.8, 0.7), Color(0.76, 0.54, 0.22, 1.0))
+		draw_rect(Rect2(-0.6, -2.1, 1.2, 2.2), Color(0.98, 0.93, 0.80, 1.0))
+		draw_line(Vector2(0.0, -2.1), Vector2(0.0, -2.6), Color(0.24, 0.16, 0.12, 1.0), 0.5)
+
+		var life_ratio: float = clampf(float(owner_doll.torch_life) / 100.0, 0.0, 1.0)
+		if life_ratio <= 0.0:
+			return
+		var in_wind: bool = GameState.draft_drain_multiplier > 1.0
+		var sway: float = sin(anim_time * 24.0) * 0.8 + 0.55 if in_wind else sin(anim_time * 8.5) * 0.25
+		var fscale: float = lerpf(0.35, 1.0, life_ratio) * (1.0 + sin(anim_time * 15.0) * 0.10)
+		var fpos := Vector2(sway * 0.3, -2.8 - fscale * 0.55)
+		draw_circle(fpos, 2.8 * fscale, Color(1.0, 0.68, 0.24, 0.28))
+		draw_circle(fpos + Vector2(sway * 0.25, -0.25), 1.2 * fscale, Color(1.0, 0.78, 0.26, 0.92))
+		draw_circle(fpos + Vector2(sway * 0.12, 0.0), 0.6 * fscale, Color(1.0, 0.99, 0.86, 0.98))
+
 func _ready():
 	if ResourceLoader.exists(\"res://sprites/doll_walk.png\"):
 		sprite.texture = load(\"res://sprites/doll_walk.png\")
 		sprite.hframes = 4
 		sprite.vframes = 4
 		sprite.frame = 0
+	var held_candle := HeldCandle.new()
+	held_candle.owner_doll = self
+	add_child(held_candle)
 	GameState.mode_changed.connect(_on_mode_changed)
 	GameState.request_bubble.connect(_on_request_bubble)
 	GameState.cancel_bubble.connect(_on_cancel_bubble)
@@ -127,7 +179,7 @@ func _show_as_bubble(text: String, sender_id: String):
 	if current_sender_id != sender_id:
 		_cancel_bubble_instantly()
 	else:
-		if text == current_text or sender_id == \"lamp\":
+		if text == current_text:
 			return
 		else:
 			_cancel_bubble_instantly()
@@ -162,9 +214,8 @@ func _cancel_bubble_instantly():
 	if active_bubble:
 		active_bubble.queue_free()
 		active_bubble = null
-	if current_sender_id != \"lamp\":
-		current_sender_id = \"\"
-		current_text = \"\"
+	current_sender_id = \"\"
+	current_text = \"\"
 
 func _show_as_subtitle(text: String):
 	var label = get_tree().root.find_child(\"SubtitleLabel\", true, false)
@@ -239,7 +290,7 @@ script = SubResource("GDScript_u8vuu")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=623342461]
 position = Vector2(1.4901161e-08, 2.3841858e-07)
-scale = Vector2(0.33928573, 0.37500003)
+scale = Vector2(0.407, 0.45)
 texture = ExtResource("1_d6m6c")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1378343419]

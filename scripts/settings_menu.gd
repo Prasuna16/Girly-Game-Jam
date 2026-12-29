@@ -31,16 +31,16 @@ func _build_ui() -> void:
 	# Top-right Gear Button
 	var gear_btn := Button.new()
 	gear_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	gear_btn.offset_left = -64
-	gear_btn.offset_top = 18 if on_title_screen else 42
+	gear_btn.offset_left = -80
+	gear_btn.offset_top = 18 if on_title_screen else 40
 	gear_btn.offset_right = -16
-	gear_btn.offset_bottom = 66 if on_title_screen else 90
+	gear_btn.offset_bottom = 82 if on_title_screen else 104
 	gear_btn.focus_mode = Control.FOCUS_NONE
 	var gear_style := StyleBoxFlat.new()
 	gear_style.bg_color = Color(0.18, 0.13, 0.2, 0.8)
 	gear_style.border_color = Color(1.0, 0.75, 0.82, 0.75)
 	gear_style.set_border_width_all(2)
-	gear_style.set_corner_radius_all(12)
+	gear_style.set_corner_radius_all(16)
 	gear_btn.add_theme_stylebox_override("normal", gear_style)
 	gear_btn.add_theme_stylebox_override("hover", gear_style)
 	gear_btn.add_theme_stylebox_override("pressed", gear_style)

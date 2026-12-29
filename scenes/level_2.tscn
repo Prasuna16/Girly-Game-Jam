@@ -24,28 +24,28 @@
 [ext_resource type="Texture2D" uid="uid://b4sjx8cjbnhgk" path="res://sprites/wall_horizon.png" id="22_wallh"]
 
 [sub_resource type="RectangleShape2D" id="Rect_TopBottom"]
-size = Vector2(404, 16)
+size = Vector2(396, 8)
 
 [sub_resource type="OccluderPolygon2D" id="Occ_TopBottom"]
-polygon = PackedVector2Array(-202, -8, 202, -8, 202, 8, -202, 8)
+polygon = PackedVector2Array(-198, -4, 198, -4, 198, 4, -198, 4)
 
 [sub_resource type="RectangleShape2D" id="Rect_Side"]
-size = Vector2(16, 236)
+size = Vector2(8, 236)
 
 [sub_resource type="OccluderPolygon2D" id="Occ_Side"]
-polygon = PackedVector2Array(-8, -118, 8, -118, 8, 118, -8, 118)
+polygon = PackedVector2Array(-4, -118, 4, -118, 4, 118, -4, 118)
 
 [sub_resource type="RectangleShape2D" id="Rect_DivTop"]
-size = Vector2(14, 120)
+size = Vector2(8, 120)
 
 [sub_resource type="OccluderPolygon2D" id="Occ_DivTop"]
-polygon = PackedVector2Array(-7, -60, 7, -60, 7, 60, -7, 60)
+polygon = PackedVector2Array(-4, -60, 4, -60, 4, 60, -4, 60)
 
 [sub_resource type="RectangleShape2D" id="Rect_DivBot"]
-size = Vector2(14, 68)
+size = Vector2(8, 68)
 
 [sub_resource type="OccluderPolygon2D" id="Occ_DivBot"]
-polygon = PackedVector2Array(-7, -34, 7, -34, 7, 34, -7, 34)
+polygon = PackedVector2Array(-4, -34, 4, -34, 4, 34, -4, 34)
 
 [sub_resource type="Gradient" id="Grad_Torch"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -61,7 +61,7 @@ script = ExtResource("1_main")
 level_id = 2
 custom_intro_messages = Array[String](["Up in the attic... brrr, it's freezing up here!", "Those cracked windows are blowing cold drafts—let's block them and find the beads!"])
 torch_drain_rate = 1.0
-level_lamp_energy = 75.0
+level_lamp_energy = 85.0
 
 [node name="FloorSprite" type="Sprite2D" parent="."]
 z_index = -10
@@ -83,7 +83,7 @@ collision_mask = 6
 texture_repeat = 2
 texture = ExtResource("22_wallh")
 region_enabled = true
-region_rect = Rect2(0, 0, 404, 16)
+region_rect = Rect2(0, 0, 396, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/NorthWall"]
 shape = SubResource("Rect_TopBottom")
@@ -100,7 +100,7 @@ collision_mask = 6
 texture_repeat = 2
 texture = ExtResource("22_wallh")
 region_enabled = true
-region_rect = Rect2(0, 0, 404, 16)
+region_rect = Rect2(0, 0, 396, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/SouthWall"]
 shape = SubResource("Rect_TopBottom")
@@ -151,7 +151,7 @@ collision_mask = 6
 texture_repeat = 2
 texture = ExtResource("19_wall")
 region_enabled = true
-region_rect = Rect2(0, 0, 14, 120)
+region_rect = Rect2(0, 0, 16, 120)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestDivTop"]
 shape = SubResource("Rect_DivTop")
@@ -168,7 +168,7 @@ collision_mask = 6
 texture_repeat = 2
 texture = ExtResource("19_wall")
 region_enabled = true
-region_rect = Rect2(0, 0, 14, 68)
+region_rect = Rect2(0, 0, 16, 68)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestDivBot"]
 shape = SubResource("Rect_DivBot")
@@ -185,7 +185,7 @@ collision_mask = 6
 texture_repeat = 2
 texture = ExtResource("19_wall")
 region_enabled = true
-region_rect = Rect2(0, 0, 14, 120)
+region_rect = Rect2(0, 0, 16, 120)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/EastDivTop"]
 shape = SubResource("Rect_DivTop")
@@ -202,7 +202,7 @@ collision_mask = 6
 texture_repeat = 2
 texture = ExtResource("19_wall")
 region_enabled = true
-region_rect = Rect2(0, 0, 14, 68)
+region_rect = Rect2(0, 0, 16, 68)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/EastDivBot"]
 shape = SubResource("Rect_DivBot")
@@ -211,7 +211,7 @@ shape = SubResource("Rect_DivBot")
 occluder = SubResource("Occ_DivBot")
 
 [node name="WestWindowDraft" type="Node2D" parent="."]
-position = Vector2(-130, -116)
+position = Vector2(-130, -120)
 script = ExtResource("17_draft")
 draft_direction = Vector2(0, 1)
 draft_length = 140.0
@@ -219,7 +219,7 @@ draft_width = 40.0
 drain_multiplier = 3.0
 
 [node name="EastWindowDraft" type="Node2D" parent="."]
-position = Vector2(166, -45)
+position = Vector2(170, -45)
 script = ExtResource("17_draft")
 draft_direction = Vector2(-1, 0)
 draft_length = 100.0
@@ -259,7 +259,7 @@ required_key_id = "attic"
 [node name="Beads" type="Node2D" parent="DollHouse"]
 
 [node name="Bead1" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
-position = Vector2(-30, 75.5)
+position = Vector2(-19, 57.5)
 scale = Vector2(0.5, 0.5)
 
 [node name="Bead2" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
@@ -279,7 +279,7 @@ position = Vector2(135, -76.5)
 scale = Vector2(0.5, 0.5)
 
 [node name="Bead6" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
-position = Vector2(140, 70.5)
+position = Vector2(113, 45.5)
 scale = Vector2(0.5, 0.5)
 
 [node name="Bead7" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
@@ -287,7 +287,7 @@ position = Vector2(100, -39.5)
 scale = Vector2(0.5, 0.5)
 
 [node name="Bead8" parent="DollHouse/Beads" instance=ExtResource("3_bead")]
-position = Vector2(-178, -5)
+position = Vector2(-160, -9.5)
 scale = Vector2(0.5, 0.5)
 
 [node name="SmallTable" parent="DollHouse" instance=ExtResource("5_stable")]
@@ -458,7 +458,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0.41960785, 0.35686275, 0.29411766, 1)
 theme_override_fonts/font = ExtResource("21_fmono")
 theme_override_font_sizes/font_size = 22
-text = "The torch went out before the necklace was finished. The Doll is lost in the dark, and the Human can no longer see the way."
+text = "The candle went out before the necklace was finished. The Doll is lost in the dark, and the Human can no longer see the way."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2

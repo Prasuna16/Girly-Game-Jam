@@ -16,9 +16,9 @@ var idle_timer: float = 0.0
 var last_target_pos: Vector2 = Vector2.ZERO
 var initialized_pos: bool = false
 
-const BASE_SCALE: Vector2 = Vector2(1.05, 1.05)
-const OPEN_SHADOW_OFFSET: Vector2 = Vector2(10.0, 13.0)
-const GRAB_SHADOW_OFFSET: Vector2 = Vector2(4.0, 5.0)
+const BASE_SCALE: Vector2 = Vector2(0.76, 0.76)
+const OPEN_SHADOW_OFFSET: Vector2 = Vector2(7.0, 9.0)
+const GRAB_SHADOW_OFFSET: Vector2 = Vector2(3.0, 4.0)
 
 func _ready() -> void:
 	layer = 16
@@ -80,6 +80,7 @@ func _process(delta: float) -> void:
 
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
+	var use_touch: bool = DisplayServer.is_touchscreen_available() or GameState.control_mode == "touch"
 	if not initialized_pos:
 		current_pos = Vector2(vp.x * 0.5, vp.y + 90.0)
 		last_target_pos = mouse_pos
@@ -108,6 +109,13 @@ func _process(delta: float) -> void:
 		target_alpha = 0.0
 		target_pos = Vector2(current_pos.x, vp.y + 90.0)
 	else:
+		if use_touch:
+			if is_grabbing:
+				target_pos = (get_viewport().get_canvas_transform() * GameState.active_drag_object.global_position) + Vector2(-4.0, -8.0)
+			elif GameState.selected_drag_object != null and is_instance_valid(GameState.selected_drag_object):
+				target_pos = (get_viewport().get_canvas_transform() * GameState.selected_drag_object.global_position) + Vector2(-8.0, -14.0)
+			else:
+				target_pos = mouse_pos + Vector2(-18.0, -28.0)
 		var hovering_ui: bool = get_viewport().gui_get_hovered_control() != null
 		if hovering_ui and not is_grabbing:
 			target_alpha = 0.15
@@ -117,7 +125,6 @@ func _process(delta: float) -> void:
 				idle_timer = 0.0
 			else:
 				idle_timer += delta
-			var use_touch: bool = DisplayServer.is_touchscreen_available() or GameState.control_mode == "touch"
 			if use_touch and not is_grabbing and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and idle_timer > 0.65:
 				target_alpha = 0.55
 
@@ -126,8 +133,9 @@ func _process(delta: float) -> void:
 	current_pos = current_pos.lerp(target_pos, lerp_pos)
 	last_target_pos = mouse_pos
 
+	var base_rot: float = 0.72 if use_touch else 0.0
 	var vel_x: float = (current_pos.x - prev_x) / maxf(delta, 0.001)
-	var target_rot: float = clampf(vel_x * 0.00045, -0.15, 0.15)
+	var target_rot: float = base_rot + clampf(vel_x * 0.00045, -0.15, 0.15)
 	hand_pivot.rotation = lerpf(hand_pivot.rotation, target_rot, minf(1.0, delta * 12.0))
 	hand_pivot.position = current_pos
 

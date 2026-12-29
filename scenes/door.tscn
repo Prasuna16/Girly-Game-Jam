@@ -4,13 +4,13 @@
 [ext_resource type="Script" uid="uid://bhyv822armvv" path="res://scripts/door.gd" id="1_uvdjg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5f452"]
-size = Vector2(18, 32)
+size = Vector2(9.6, 32)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_hpvv5"]
-polygon = PackedVector2Array(-9, -16, -9, 16, 9, 16, 9, -16)
+polygon = PackedVector2Array(-4.8, -16, -4.8, 16, 4.8, 16, 4.8, -16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdjg"]
-size = Vector2(20, 34)
+size = Vector2(18, 34)
 
 [node name="door" type="StaticBody2D" unique_id=1698780367]
 script = ExtResource("1_uvdjg")
@@ -18,7 +18,7 @@ script = ExtResource("1_uvdjg")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1670163146]
 light_mask = 2
 position = Vector2(-5.684342e-14, 15.999998)
-scale = Vector2(0.75000006, 1.5238094)
+scale = Vector2(0.4, 1.5238094)
 texture = ExtResource("1_hpvv5")
 centered = false
 offset = Vector2(-12, -21)

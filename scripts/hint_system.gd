@@ -79,16 +79,16 @@ func _build_ui() -> void:
 
 	hint_btn = Button.new()
 	hint_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	hint_btn.offset_left = -124
-	hint_btn.offset_top = 42
-	hint_btn.offset_right = -76
-	hint_btn.offset_bottom = 90
+	hint_btn.offset_left = -156
+	hint_btn.offset_top = 40
+	hint_btn.offset_right = -92
+	hint_btn.offset_bottom = 104
 	hint_btn.focus_mode = Control.FOCUS_NONE
 	var btn_style := StyleBoxFlat.new()
 	btn_style.bg_color = Color(0.18, 0.13, 0.2, 0.8)
 	btn_style.border_color = Color(1.0, 0.75, 0.82, 0.75)
 	btn_style.set_border_width_all(2)
-	btn_style.set_corner_radius_all(12)
+	btn_style.set_corner_radius_all(16)
 	hint_btn.add_theme_stylebox_override("normal", btn_style)
 	hint_btn.add_theme_stylebox_override("hover", btn_style)
 	hint_btn.add_theme_stylebox_override("pressed", btn_style)
@@ -104,13 +104,13 @@ func _build_ui() -> void:
 
 	badge_lbl = Label.new()
 	badge_lbl.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	badge_lbl.offset_left = -18
-	badge_lbl.offset_top = -18
+	badge_lbl.offset_left = -22
+	badge_lbl.offset_top = -22
 	badge_lbl.offset_right = 2
 	badge_lbl.offset_bottom = 2
 	badge_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	badge_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	badge_lbl.add_theme_font_size_override("font_size", 12)
+	badge_lbl.add_theme_font_size_override("font_size", 15)
 	badge_lbl.add_theme_color_override("font_color", Color(1.0, 0.96, 0.85))
 	badge_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint_btn.add_child(badge_lbl)
@@ -166,7 +166,7 @@ func trigger_hint() -> void:
 					best_lamp = lamp_area
 		if best_lamp:
 			target = best_lamp
-			msg = "My torch is low—the lamp is that way!"
+			msg = "My candle is low—the candle stand is that way!"
 
 	# 2. Otherwise compare nearest bead vs nearest key (keys weighted 0.75x)
 	if not target:

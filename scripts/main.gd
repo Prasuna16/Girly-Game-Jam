@@ -21,7 +21,7 @@ var game_started: bool = false
 
 var intro_step: int = 0
 var intro_messages: Array[String] = [
-	"Oh, it's so dark... good thing I have my torch!",
+	"Oh, it's so dark... good thing I have my candle!",
 	"My necklace beads are scattered everywhere—let's find them!"
 ]
 

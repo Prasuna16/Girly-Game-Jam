@@ -146,8 +146,14 @@ var doll_rect: TextureRect = null
 var doll_base_y: float = 0.0
 var bob_time: float = 0.0
 var levels_overlay: ColorRect = null
+var levels_scroll: ScrollContainer = null
 var help_overlay: ColorRect = null
 var settings_layer: CanvasLayer = null
+
+var touch_scrolling: bool = false
+var touch_scroll_dragged: bool = false
+var touch_scroll_start_y: float = 0.0
+var touch_scroll_last_y: float = 0.0
 
 var font_bold: Font = null
 var font_mono: Font = null
@@ -186,7 +192,7 @@ func _build_centerpiece() -> void:
 	center_vbox.add_child(title_lbl)
 
 	var tagline := Label.new()
-	tagline.text = "A tiny torch. A big dollhouse."
+	tagline.text = "A tiny candle. A big dollhouse."
 	tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if font_mono:
 		tagline.add_theme_font_override("font", font_mono)
@@ -277,16 +283,16 @@ func _build_top_buttons() -> void:
 	# How to Play (?) button
 	var help_btn := Button.new()
 	help_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	help_btn.offset_left = -124
+	help_btn.offset_left = -156
 	help_btn.offset_top = 18
-	help_btn.offset_right = -76
-	help_btn.offset_bottom = 66
+	help_btn.offset_right = -92
+	help_btn.offset_bottom = 82
 	help_btn.focus_mode = Control.FOCUS_NONE
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.18, 0.13, 0.20, 0.85)
 	style.border_color = Color(1.0, 0.75, 0.82, 0.75)
 	style.set_border_width_all(2)
-	style.set_corner_radius_all(12)
+	style.set_corner_radius_all(16)
 	help_btn.add_theme_stylebox_override("normal", style)
 	help_btn.add_theme_stylebox_override("hover", style)
 	help_btn.add_theme_stylebox_override("pressed", style)
@@ -384,7 +390,11 @@ func _build_levels_modal() -> void:
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(0.0, 340.0)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	scroll.scroll_deadzone = 14
+	scroll.follow_focus = false
 	outer_vbox.add_child(scroll)
+	levels_scroll = scroll
 
 	var vbox := VBoxContainer.new()
 	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -402,6 +412,7 @@ func _build_levels_modal() -> void:
 		var card_btn := Button.new()
 		card_btn.custom_minimum_size = Vector2(0, 74)
 		card_btn.focus_mode = Control.FOCUS_NONE
+		card_btn.mouse_filter = Control.MOUSE_FILTER_PASS
 		card_btn.disabled = not is_unlocked
 		card_btn.modulate.a = 1.0 if is_unlocked else 0.55
 
@@ -498,7 +509,10 @@ func _build_levels_modal() -> void:
 			lk_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			lock_box.add_child(lk_lbl)
 
-		card_btn.pressed.connect(func(): GameState.load_level(lid))
+		card_btn.pressed.connect(func():
+			if not touch_scroll_dragged:
+				GameState.load_level(lid)
+		)
 		vbox.add_child(card_btn)
 
 func _build_help_modal() -> void:
@@ -523,7 +537,7 @@ func _build_help_modal() -> void:
 		vbox.add_child(lbl)
 
 	var tip := Label.new()
-	tip.text = "Find all scattered beads before the torch fades!"
+	tip.text = "Find all scattered beads before your candle fades!"
 	tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if font_mono:
@@ -543,6 +557,28 @@ func _open_help() -> void:
 		levels_overlay.visible = false
 	if help_overlay:
 		help_overlay.visible = true
+
+func _reset_touch_scroll() -> void:
+	touch_scrolling = false
+	touch_scroll_dragged = false
+
+func _input(event: InputEvent) -> void:
+	if not (levels_overlay and levels_overlay.visible and levels_scroll):
+		return
+	if event is InputEventScreenTouch:
+		if event.pressed and levels_scroll.get_global_rect().has_point(event.position):
+			touch_scrolling = true
+			touch_scroll_dragged = false
+			touch_scroll_start_y = event.position.y
+			touch_scroll_last_y = event.position.y
+		elif not event.pressed and touch_scrolling:
+			call_deferred("_reset_touch_scroll")
+	elif event is InputEventScreenDrag and touch_scrolling:
+		var dy: float = event.position.y - touch_scroll_last_y
+		touch_scroll_last_y = event.position.y
+		levels_scroll.scroll_vertical = maxi(0, levels_scroll.scroll_vertical - int(round(dy)))
+		if absf(event.position.y - touch_scroll_start_y) > 14.0:
+			touch_scroll_dragged = true
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):

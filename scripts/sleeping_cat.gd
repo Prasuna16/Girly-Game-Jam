@@ -54,15 +54,15 @@ class HeadAlertOverlay extends Node2D:
 		var st: String = owner_cat.state
 		var t: float = owner_cat.anim_time
 		if st == "telegraph":
-			var bob: float = absf(sin(t * 16.0)) * 6.0
+			var bob: float = absf(sin(t * 16.0)) * 5.0
 			var col := Color(1.0, 0.42, 0.32, 0.95)
-			draw_line(Vector2(0.0, -28.0 - bob), Vector2(0.0, -52.0 - bob), col, 5.5, true)
-			draw_circle(Vector2(0.0, -16.0 - bob), 4.2, col)
+			draw_line(Vector2(0.0, -22.0 - bob), Vector2(0.0, -42.0 - bob), col, 4.4, true)
+			draw_circle(Vector2(0.0, -13.0 - bob), 3.4, col)
 		elif st == "watching" and owner_cat.disturbance > 0.22:
 			var prog: float = owner_cat.disturbance
-			var bob2: float = sin(t * 8.0) * 3.0
+			var bob2: float = sin(t * 8.0) * 2.5
 			var qcol := Color(1.0, 0.82, 0.36, clampf(prog, 0.35, 0.95))
-			draw_arc(Vector2(0.0, -34.0 + bob2), 20.0, -PI * 0.5, -PI * 0.5 + TAU * prog, 28, qcol, 4.0, true)
+			draw_arc(Vector2(0.0, -27.0 + bob2), 16.0, -PI * 0.5, -PI * 0.5 + TAU * prog, 28, qcol, 3.2, true)
 
 
 var disturbance: float = 0.0
@@ -74,7 +74,7 @@ var telegraph_timer: float = 0.0
 var telegraph_progress: float = 0.0
 var quiet_timer: float = 0.0
 var cooldown_timer: float = 0.0
-var current_peek: float = 104.0
+var current_peek: float = 72.0
 
 var target_world_pos: Vector2 = Vector2.ZERO
 var target_furniture: Node = null
@@ -95,11 +95,12 @@ var paw_shadow_sprite: Sprite2D = null
 var paw_world_shadow: PawShadow = null
 var swipe_tween: Tween = null
 
-const HEAD_SCALE: Vector2 = Vector2(1.4, 1.4)
-const PAW_SCALE: Vector2 = Vector2(1.55, 1.55)
-const CALM_PEEK: float = 104.0
-const STIR_PEEK: float = 144.0
-const TELEGRAPH_PEEK: float = 155.0
+const HEAD_SCALE: Vector2 = Vector2(0.98, 0.98)
+const PAW_SCALE: Vector2 = Vector2(1.08, 1.08)
+const HEAD_FULL_HEIGHT: float = 109.0
+const CALM_PEEK: float = 72.0
+const STIR_PEEK: float = 100.0
+const TELEGRAPH_PEEK: float = 109.0
 const TELEGRAPH_DURATION: float = 1.15
 const FREEZE_CANCEL_TIME: float = 0.45
 const COOLDOWN_DURATION: float = 1.6
@@ -139,7 +140,7 @@ func _ready() -> void:
 
 	head_alert = HeadAlertOverlay.new()
 	head_alert.owner_cat = self
-	head_alert.position = Vector2(0.0, -155.0)
+	head_alert.position = Vector2(0.0, -HEAD_FULL_HEIGHT)
 	head_pivot.add_child(head_alert)
 
 	paw_shadow_sprite = Sprite2D.new()
@@ -305,7 +306,7 @@ func _process(delta: float) -> void:
 		if state == "telegraph" or (state == "watching" and disturbance > 0.65):
 			quiver_x = sin(anim_time * 42.0) * (1.8 if state == "telegraph" else 1.0)
 
-		head_pivot.position = Vector2(head_x + quiver_x, vp_size.y + maxf(0.0, 155.0 - current_peek) + maxf(0.0, bob))
+		head_pivot.position = Vector2(head_x + quiver_x, vp_size.y + maxf(0.0, HEAD_FULL_HEIGHT - current_peek) + maxf(0.0, bob))
 
 		# Subtle head tilt tracking active furniture or Doll
 		var look_world: Vector2 = target_world_pos
@@ -395,7 +396,7 @@ func _on_paw_impact() -> void:
 	if not hinted_swipe:
 		hinted_swipe = true
 	if hit_doll:
-		GameState.request_bubble.emit("Whoa! The cat swatted my torch! Freeze when you see its shadow!", "cat_swipe")
+		GameState.request_bubble.emit("Whoa! The cat swatted my candle! Freeze when you see its shadow!", "cat_swipe")
 	else:
 		GameState.request_bubble.emit("Whoa! The cat batted the furniture! Freeze when you see its shadow!", "cat_swipe")
 

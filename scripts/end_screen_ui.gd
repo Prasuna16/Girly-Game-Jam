@@ -146,7 +146,7 @@ func show_win(stars: int, elapsed_time: float, torch_pct: int, lamp_pct: int) ->
 	var mins: int = int(elapsed_time) / 60
 	var secs: int = int(elapsed_time) % 60
 	var stats_lbl := Label.new()
-	stats_lbl.text = "Time %02d:%02d   |   Torch %d%%   |   Lamp %d%%" % [mins, secs, torch_pct, lamp_pct]
+	stats_lbl.text = "Time %02d:%02d   |   Candle %d%%   |   Stand %d%%" % [mins, secs, torch_pct, lamp_pct]
 	stats_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if font_mono:
 		stats_lbl.add_theme_font_override("font", font_mono)
@@ -195,7 +195,7 @@ func show_fail() -> void:
 	vbox.add_child(title)
 
 	var msg := Label.new()
-	msg.text = "The torch faded before all the beads were found. Try again?"
+	msg.text = "Your candle faded before all the beads were found. Try again?"
 	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if font_mono:
