@@ -16,6 +16,8 @@ var doll_zoom = Vector2(5.5, 5.5)
 var shake_strength: float = 0.0
 var ambient_player: AudioStreamPlayer = null
 var zoom_tween: Tween = null
+var house_bounds: Rect2 = Rect2()
+var has_house_bounds: bool = false
 
 var game_started: bool = false
 
@@ -77,9 +79,10 @@ func _ready():
 	doll.drain_speed = torch_drain_rate
 	if custom_intro_messages.size() > 0:
 		intro_messages = custom_intro_messages.duplicate()
+	_compute_house_bounds()
 	# Snap camera zoom and position immediately on frame 1 (no Human-mode flash)
-	cam.position = doll.global_position
 	cam.zoom = doll_zoom if GameState.doll_mode else human_zoom
+	cam.position = _clamp_camera_pos(doll.global_position)
 	cam.reset_smoothing()
 
 	_start_ambient_hum()
@@ -116,9 +119,39 @@ func _physics_process(_delta):
 	# Run the Camera Logic
 	update_camera_logic()
 
+func _compute_house_bounds() -> void:
+	var floor_sprite: Sprite2D = get_node_or_null("FloorSprite")
+	if floor_sprite and floor_sprite.region_enabled:
+		var pad: float = 4.0 if level_id == 1 else 8.0
+		var half_sz: Vector2 = floor_sprite.region_rect.size * 0.5 + Vector2(pad, pad)
+		house_bounds = Rect2(floor_sprite.global_position - half_sz, half_sz * 2.0)
+		has_house_bounds = true
+		var vp: Vector2 = get_viewport().get_visible_rect().size
+		if vp.x > 0.0 and vp.y > 0.0:
+			var min_z: float = maxf(vp.x / house_bounds.size.x, vp.y / house_bounds.size.y)
+			if human_zoom.x < min_z:
+				human_zoom = Vector2(min_z, min_z)
+
+func _clamp_camera_pos(pos: Vector2) -> Vector2:
+	if not has_house_bounds:
+		return pos
+	var vp: Vector2 = get_viewport().get_visible_rect().size
+	var half_view := Vector2(vp.x / maxf(cam.zoom.x, 0.01), vp.y / maxf(cam.zoom.y, 0.01)) * 0.5
+	var out: Vector2 = pos
+	if half_view.x * 2.0 >= house_bounds.size.x:
+		out.x = house_bounds.get_center().x
+	else:
+		out.x = clampf(pos.x, house_bounds.position.x + half_view.x, house_bounds.end.x - half_view.x)
+	if half_view.y * 2.0 >= house_bounds.size.y:
+		out.y = house_bounds.get_center().y
+	else:
+		out.y = clampf(pos.y, house_bounds.position.y + half_view.y, house_bounds.end.y - half_view.y)
+	return out
+
 func update_camera_logic():
 	cam.limit_enabled = false
-	cam.position = cam.position.lerp(doll.global_position, 0.1)
+	var desired: Vector2 = _clamp_camera_pos(doll.global_position)
+	cam.position = _clamp_camera_pos(cam.position.lerp(desired, 0.14))
 	if shake_strength > 0.05:
 		cam.offset = Vector2(randf_range(-shake_strength, shake_strength), randf_range(-shake_strength, shake_strength))
 		shake_strength = lerpf(shake_strength, 0.0, 0.2)
